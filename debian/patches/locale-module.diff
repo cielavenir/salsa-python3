@@ -2,8 +2,10 @@
 # DP:     - Don't map 'utf8', 'utf-8' to 'utf', which is not a known encoding
 # DP:       for glibc.
 
---- a/Lib/locale.py
-+++ b/Lib/locale.py
+Index: python3.8-3.8.10/Lib/locale.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/locale.py
++++ python3.8-3.8.10/Lib/locale.py
 @@ -1407,8 +1407,8 @@ locale_alias = {
      'ug_cn':                                'ug_CN.UTF-8',
      'uk':                                   'uk_UA.KOI8-U',

@@ -2,8 +2,10 @@
 # DP: - installs into $prefix/dist-packages instead of $prefix/site-packages.
 # DP: - doesn't encode the python version into the egg name.
 
---- a/Lib/distutils/command/install_egg_info.py
-+++ b/Lib/distutils/command/install_egg_info.py
+Index: python3.8-3.8.10/Lib/distutils/command/install_egg_info.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/command/install_egg_info.py
++++ python3.8-3.8.10/Lib/distutils/command/install_egg_info.py
 @@ -14,18 +14,38 @@ class install_egg_info(Command):
      description = "Install package's PKG-INFO metadata as an .egg-info file"
      user_options = [
@@ -48,8 +50,10 @@
          self.target = os.path.join(self.install_dir, basename)
          self.outputs = [self.target]
  
---- a/Lib/distutils/command/install.py
-+++ b/Lib/distutils/command/install.py
+Index: python3.8-3.8.10/Lib/distutils/command/install.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/command/install.py
++++ python3.8-3.8.10/Lib/distutils/command/install.py
 @@ -35,6 +35,20 @@ INSTALL_SCHEMES = {
          'scripts': '$base/bin',
          'data'   : '$base',
@@ -135,8 +139,10 @@
  
      def finalize_other(self):
          """Finalizes options for non-posix platforms"""
---- a/Lib/distutils/sysconfig.py
-+++ b/Lib/distutils/sysconfig.py
+Index: python3.8-3.8.10/Lib/distutils/sysconfig.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/sysconfig.py
++++ python3.8-3.8.10/Lib/distutils/sysconfig.py
 @@ -139,6 +139,7 @@ def get_python_lib(plat_specific=0, stan
      If 'prefix' is supplied, use it instead of sys.base_prefix or
      sys.base_exec_prefix -- i.e., ignore 'plat_specific'.
@@ -158,8 +164,10 @@
          else:
              return os.path.join(libpython, "site-packages")
      elif os.name == "nt":
---- a/Lib/site.py
-+++ b/Lib/site.py
+Index: python3.8-3.8.10/Lib/site.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/site.py
++++ python3.8-3.8.10/Lib/site.py
 @@ -7,12 +7,18 @@
  This will append site-specific paths to the module search path.  On
  Unix (including Mac OSX), it starts with sys.prefix and
@@ -203,9 +211,11 @@
          else:
              sitepackages.append(prefix)
              sitepackages.append(os.path.join(prefix, "lib", "site-packages"))
---- a/Lib/test/test_site.py
-+++ b/Lib/test/test_site.py
-@@ -267,10 +267,10 @@ class HelperFunctionsTests(unittest.Test
+Index: python3.8-3.8.10/Lib/test/test_site.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/test/test_site.py
++++ python3.8-3.8.10/Lib/test/test_site.py
+@@ -268,10 +268,10 @@ class HelperFunctionsTests(unittest.Test
          dirs = site.getsitepackages()
          if os.sep == '/':
              # OS X, Linux, FreeBSD, etc
@@ -219,8 +229,10 @@
              self.assertEqual(dirs[0], wanted)
          else:
              # other platforms
---- a/Lib/distutils/tests/test_bdist_dumb.py
-+++ b/Lib/distutils/tests/test_bdist_dumb.py
+Index: python3.8-3.8.10/Lib/distutils/tests/test_bdist_dumb.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/tests/test_bdist_dumb.py
++++ python3.8-3.8.10/Lib/distutils/tests/test_bdist_dumb.py
 @@ -85,7 +85,7 @@ class BuildDumbTestCase(support.TempdirM
              fp.close()
  
@@ -230,8 +242,10 @@
          if not sys.dont_write_bytecode:
              wanted.append('foo.%s.pyc' % sys.implementation.cache_tag)
          self.assertEqual(contents, sorted(wanted))
---- a/Lib/distutils/tests/test_install.py
-+++ b/Lib/distutils/tests/test_install.py
+Index: python3.8-3.8.10/Lib/distutils/tests/test_install.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/tests/test_install.py
++++ python3.8-3.8.10/Lib/distutils/tests/test_install.py
 @@ -193,7 +193,7 @@ class InstallTestCase(support.TempdirMan
          found = [os.path.basename(line) for line in content.splitlines()]
          expected = ['hello.py', 'hello.%s.pyc' % sys.implementation.cache_tag,
@@ -250,8 +264,10 @@
          self.assertEqual(found, expected)
  
      def test_debug_mode(self):
---- a/Lib/pydoc.py
-+++ b/Lib/pydoc.py
+Index: python3.8-3.8.10/Lib/pydoc.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/pydoc.py
++++ python3.8-3.8.10/Lib/pydoc.py
 @@ -413,6 +413,7 @@ class Doc:
                                   'marshal', 'posix', 'signal', 'sys',
                                   '_thread', 'zipimport') or

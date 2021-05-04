@@ -1,5 +1,7 @@
---- a/Makefile.pre.in
-+++ b/Makefile.pre.in
+Index: python3.8-3.8.10/Makefile.pre.in
+===================================================================
+--- python3.8-3.8.10.orig/Makefile.pre.in
++++ python3.8-3.8.10/Makefile.pre.in
 @@ -22,7 +22,8 @@
  
  MODBUILT_NAMES=    _MODBUILT_NAMES_
@@ -10,7 +12,7 @@
  MODLIBS=           _MODLIBS_
  
  # === Variables set by configure
-@@ -595,8 +596,9 @@ pybuilddir.txt: $(BUILDPYTHON)
+@@ -598,8 +599,9 @@ pybuilddir.txt: $(BUILDPYTHON)
  	fi
  
  # This is shared by the math and cmath modules

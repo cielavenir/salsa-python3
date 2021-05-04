@@ -1,3 +1,10 @@
+python3.8 (3.8.10-1) UNRELEASED; urgency=medium
+
+  * Python 3.8.10 release.
+  * Refresh patches.
+
+ -- Matthias Klose <doko@debian.org>  Tue, 04 May 2021 07:18:33 +0200
+
 python3.8 (3.8.9-1) UNRELEASED; urgency=medium
 
   * Python 3.8.9 release.

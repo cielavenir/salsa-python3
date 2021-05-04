@@ -1,9 +1,9 @@
 # DP: Don't run the test suite in random order.
 
-Index: b/Tools/scripts/run_tests.py
+Index: python3.8-3.8.10/Tools/scripts/run_tests.py
 ===================================================================
---- a/Tools/scripts/run_tests.py
-+++ b/Tools/scripts/run_tests.py
+--- python3.8-3.8.10.orig/Tools/scripts/run_tests.py
++++ python3.8-3.8.10/Tools/scripts/run_tests.py
 @@ -31,7 +31,6 @@ def main(regrtest_args):
      args.extend(test.support.args_from_interpreter_flags())
  

@@ -1,8 +1,10 @@
 # DP: When using GCC versions older than 4.9, automagically mangle
 # DP: -fstack-protector-strong to -fstack-protector
 
---- a/Lib/distutils/sysconfig.py
-+++ b/Lib/distutils/sysconfig.py
+Index: python3.8-3.8.10/Lib/distutils/sysconfig.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/sysconfig.py
++++ python3.8-3.8.10/Lib/distutils/sysconfig.py
 @@ -13,6 +13,7 @@ import _imp
  import os
  import re

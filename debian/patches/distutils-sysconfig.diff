@@ -2,8 +2,10 @@
 # DP: the python build, when CFLAGS, CPPFLAGS, LDSHARED) are not set
 # DP: in the environment.
 
---- a/Lib/distutils/sysconfig.py
-+++ b/Lib/distutils/sysconfig.py
+Index: python3.8-3.8.10/Lib/distutils/sysconfig.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/distutils/sysconfig.py
++++ python3.8-3.8.10/Lib/distutils/sysconfig.py
 @@ -194,9 +194,11 @@ def customize_compiler(compiler):
                  _osx_support.customize_compiler(_config_vars)
                  _config_vars['CUSTOMIZED_OSX_COMPILER'] = 'True'

@@ -1,9 +1,9 @@
 # DP: suggest installation of python-tk package on failing _tkinter import
 
-Index: b/Lib/tkinter/__init__.py
+Index: python3.8-3.8.10/Lib/tkinter/__init__.py
 ===================================================================
---- a/Lib/tkinter/__init__.py
-+++ b/Lib/tkinter/__init__.py
+--- python3.8-3.8.10.orig/Lib/tkinter/__init__.py
++++ python3.8-3.8.10/Lib/tkinter/__init__.py
 @@ -33,7 +33,10 @@ tk.mainloop()
  import enum
  import sys

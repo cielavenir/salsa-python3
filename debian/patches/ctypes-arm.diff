@@ -1,5 +1,7 @@
---- a/Lib/ctypes/util.py
-+++ b/Lib/ctypes/util.py
+Index: python3.8-3.8.10/Lib/ctypes/util.py
+===================================================================
+--- python3.8-3.8.10.orig/Lib/ctypes/util.py
++++ python3.8-3.8.10/Lib/ctypes/util.py
 @@ -269,16 +269,27 @@ elif os.name == "posix":
  
          def _findSoname_ldconfig(name):
