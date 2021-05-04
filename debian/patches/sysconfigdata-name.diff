@@ -1,7 +1,5 @@
-Index: python3.8-3.8.10/Lib/sysconfig.py
-===================================================================
---- python3.8-3.8.10.orig/Lib/sysconfig.py
-+++ python3.8-3.8.10/Lib/sysconfig.py
+--- a/Lib/sysconfig.py
++++ b/Lib/sysconfig.py
 @@ -355,9 +355,8 @@ def get_makefile_filename():
  
  def _get_sysconfigdata_name():
@@ -13,10 +11,8 @@ Index: python3.8-3.8.10/Lib/sysconfig.py
          multiarch=getattr(sys.implementation, '_multiarch', ''),
      ))
  
-Index: python3.8-3.8.10/Makefile.pre.in
-===================================================================
---- python3.8-3.8.10.orig/Makefile.pre.in
-+++ python3.8-3.8.10/Makefile.pre.in
+--- a/Makefile.pre.in
++++ b/Makefile.pre.in
 @@ -1485,8 +1485,10 @@ libinstall:	build_all $(srcdir)/Modules/
  			esac; \
  		done; \
@@ -38,10 +34,8 @@ Index: python3.8-3.8.10/Makefile.pre.in
  	-rm $(DESTDIR)$(DESTSHARED)/_sysconfigdata_$(ABIFLAGS)_$(MACHDEP)_$(MULTIARCH).py
  	-rm -r $(DESTDIR)$(DESTSHARED)/__pycache__
  
-Index: python3.8-3.8.10/Lib/distutils/sysconfig.py
-===================================================================
---- python3.8-3.8.10.orig/Lib/distutils/sysconfig.py
-+++ python3.8-3.8.10/Lib/distutils/sysconfig.py
+--- a/Lib/distutils/sysconfig.py
++++ b/Lib/distutils/sysconfig.py
 @@ -459,9 +459,8 @@ def _init_posix():
      """Initialize the module as appropriate for POSIX systems."""
      # _sysconfigdata is generated at build time, see the sysconfig module
@@ -53,10 +47,8 @@ Index: python3.8-3.8.10/Lib/distutils/sysconfig.py
          multiarch=getattr(sys.implementation, '_multiarch', ''),
      ))
      _temp = __import__(name, globals(), locals(), ['build_time_vars'], 0)
-Index: python3.8-3.8.10/configure.ac
-===================================================================
---- python3.8-3.8.10.orig/configure.ac
-+++ python3.8-3.8.10/configure.ac
+--- a/configure.ac
++++ b/configure.ac
 @@ -82,7 +82,7 @@ if test "$cross_compiling" = yes; then
  	    AC_MSG_ERROR([python$PACKAGE_VERSION interpreter not found])
  	fi

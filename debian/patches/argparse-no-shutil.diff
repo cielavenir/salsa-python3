@@ -1,7 +1,5 @@
-Index: python3.8-3.8.10/Lib/argparse.py
-===================================================================
---- python3.8-3.8.10.orig/Lib/argparse.py
-+++ python3.8-3.8.10/Lib/argparse.py
+--- a/Lib/argparse.py
++++ b/Lib/argparse.py
 @@ -86,7 +86,6 @@ __all__ = [
  
  import os as _os

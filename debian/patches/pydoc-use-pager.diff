@@ -1,9 +1,7 @@
 # DP: pydoc: use the pager command if available.
 
-Index: python3.8-3.8.10/Lib/pydoc.py
-===================================================================
---- python3.8-3.8.10.orig/Lib/pydoc.py
-+++ python3.8-3.8.10/Lib/pydoc.py
+--- a/Lib/pydoc.py
++++ b/Lib/pydoc.py
 @@ -1490,6 +1490,8 @@ def getpager():
          return plainpager
      if sys.platform == 'win32':

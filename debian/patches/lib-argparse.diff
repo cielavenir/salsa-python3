@@ -1,9 +1,7 @@
 # DP: argparse.py: Make the gettext import conditional
 
-Index: python3.8-3.8.10/Lib/argparse.py
-===================================================================
---- python3.8-3.8.10.orig/Lib/argparse.py
-+++ python3.8-3.8.10/Lib/argparse.py
+--- a/Lib/argparse.py
++++ b/Lib/argparse.py
 @@ -89,7 +89,16 @@ import re as _re
  import shutil as _shutil
  import sys as _sys

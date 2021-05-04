@@ -1,9 +1,7 @@
 # DP: Build getbuildinfo.o with DATE/TIME values when defined
 
-Index: python3.8-3.8.10/Makefile.pre.in
-===================================================================
---- python3.8-3.8.10.orig/Makefile.pre.in
-+++ python3.8-3.8.10/Makefile.pre.in
+--- a/Makefile.pre.in
++++ b/Makefile.pre.in
 @@ -768,6 +768,8 @@ Modules/getbuildinfo.o: $(PARSER_OBJS) \
  	      -DGITVERSION="\"`LC_ALL=C $(GITVERSION)`\"" \
  	      -DGITTAG="\"`LC_ALL=C $(GITTAG)`\"" \

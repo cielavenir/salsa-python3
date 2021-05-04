@@ -1,7 +1,5 @@
-Index: python3.8-3.8.10/Include/pythread.h
-===================================================================
---- python3.8-3.8.10.orig/Include/pythread.h
-+++ python3.8-3.8.10/Include/pythread.h
+--- a/Include/pythread.h
++++ b/Include/pythread.h
 @@ -26,7 +26,7 @@ PyAPI_FUNC(unsigned long) PyThread_start
  PyAPI_FUNC(void) _Py_NO_RETURN PyThread_exit_thread(void);
  PyAPI_FUNC(unsigned long) PyThread_get_thread_ident(void);
@@ -11,10 +9,8 @@ Index: python3.8-3.8.10/Include/pythread.h
  #define PY_HAVE_THREAD_NATIVE_ID
  PyAPI_FUNC(unsigned long) PyThread_get_thread_native_id(void);
  #endif
-Index: python3.8-3.8.10/Python/thread_pthread.h
-===================================================================
---- python3.8-3.8.10.orig/Python/thread_pthread.h
-+++ python3.8-3.8.10/Python/thread_pthread.h
+--- a/Python/thread_pthread.h
++++ b/Python/thread_pthread.h
 @@ -16,12 +16,17 @@
  #   include <sys/syscall.h>     /* syscall(SYS_gettid) */
  #elif defined(__FreeBSD__)

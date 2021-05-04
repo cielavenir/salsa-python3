@@ -1,9 +1,7 @@
 # DP: Call the linker with -O1 -Bsymbolic-functions
 
-Index: python3.8-3.8.10/configure.ac
-===================================================================
---- python3.8-3.8.10.orig/configure.ac
-+++ python3.8-3.8.10/configure.ac
+--- a/configure.ac
++++ b/configure.ac
 @@ -2628,8 +2628,8 @@ then
  		fi
  		;;
