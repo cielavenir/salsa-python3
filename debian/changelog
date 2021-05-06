@@ -2,6 +2,7 @@ python3.8 (3.8.10-1) UNRELEASED; urgency=medium
 
   * Python 3.8.10 release.
   * Refresh patches.
+  * Call python with -S when checking the minimal set of modules.
 
  -- Matthias Klose <doko@debian.org>  Tue, 04 May 2021 07:18:33 +0200
 
