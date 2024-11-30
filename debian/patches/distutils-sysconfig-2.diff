@@ -1,0 +1,19 @@
+--- python3.9-3.9.2.orig/Lib/distutils/tests/test_sysconfig.py
++++ python3.9-3.9.2/Lib/distutils/tests/test_sysconfig.py
+@@ -120,6 +120,7 @@ class SysconfigTestCase(support.EnvironG
+         os.environ['ARFLAGS'] = '--env-arflags'
+         os.environ['CFLAGS'] = '--env-cflags'
+         os.environ['CPPFLAGS'] = '--env-cppflags'
++        os.environ['CCSHARED'] = '--env-ccshared'
+ 
+         comp = self.customize_compiler()
+         self.assertEqual(comp.exes['archiver'],
+@@ -137,7 +138,7 @@ class SysconfigTestCase(support.EnvironG
+                          'env_cc')
+         self.assertEqual(comp.exes['linker_so'],
+                          ('env_ldshared --env-ldflags --env-cflags'
+-                          ' --env-cppflags'))
++                          ' --env-cppflags --sc-ccshared'))
+         self.assertEqual(comp.shared_lib_extension, 'sc_shutil_suffix')
+ 
+         del os.environ['AR']

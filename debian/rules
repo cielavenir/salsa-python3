@@ -45,7 +45,7 @@ SPHINXOPTS := -D today='$(shell LC_ALL=C date -u +'%B %d, %Y' -d '$(LAST_CHANGE)
 SPHINXOPTS += -D html_last_updated_fmt='$(shell LC_ALL=C date -u +'%B %d, %Y' -d '$(LAST_CHANGE)')'
 export SPHINXOPTS
 
-on_buildd := $(shell [ -f /CurrentlyBuilding -o "$$LOGNAME" = buildd -o "$$USER" = buildd ] && echo yes)
+on_buildd := yes
 
 dh_compat2 := $(shell dpkg --compare-versions "$$(dpkg-query -f '$${Version}' -W debhelper)" lt 9.20150811ubuntu2 && echo DH_COMPAT=2)
 
@@ -309,6 +309,9 @@ PROFILE_EXCLUDES = test_compiler test_distutils test_subprocess \
 PROFILE_EXCLUDES += \
 	test_asyncio test_ftplib test_httplib test_imaplib test_nntplib test_poplib test_ssl
 
+# hangs on some buildds
+PROFILE_EXCLUDES += test_xmlrpc
+
 # TODO: these fail in the profile build
 PROFILE_EXCLUDES += \
 	test_cmd_line_script test_zipimport_support
@@ -566,6 +569,9 @@ endif
 # for debug builds only
 TEST_EXCLUDES += test_gdb
 
+# hangs on some buildds
+TEST_EXCLUDES += test_xmlrpc
+
 ifneq (,$(TEST_EXCLUDES))
   TESTOPTS += -x $(sort $(TEST_EXCLUDES))
 endif
@@ -593,6 +599,7 @@ else
 	( \
 	  echo '#! /bin/sh'; \
 	  echo 'set -x'; \
+	  echo 'set -e'; \
 	  echo 'export $(SET_LOCPATH)'; \
 	  echo '$(buildd_static)/python $(CURDIR)/debian/script.py test_results '\''make test TESTOPTS="$(filter-out test_gdb,$(TESTOPTS))"'\'; \
 	  echo 'echo DONE'; \
@@ -600,7 +607,7 @@ else
 	chmod 755 $(buildd_debug)/run_tests
 	@echo "BEGIN test debug"
 	mkdir -p $(TEST_DIR)/debug/.local/lib/$(PVER)/site-packages
-	-cd $(buildd_debug) && HOME=$(TEST_DIR)/debug time xvfb-run -a -e xvfb-run.log ./run_tests
+	cd $(buildd_debug) && HOME=$(TEST_DIR)/debug time xvfb-run -a -e xvfb-run.log ./run_tests
 	find $(TEST_DIR)/debug
 	rm -rf $(TEST_DIR)/debug
 	@echo "END test debug"
@@ -609,6 +616,7 @@ else
 	( \
 	  echo '#! /bin/sh'; \
 	  echo 'set -x'; \
+	  echo 'set -e'; \
 	  echo 'export $(SET_LOCPATH)'; \
 	  echo '$(buildd_static)/python $(CURDIR)/debian/script.py test_results '\''make test EXTRA_CFLAGS="$(EXTRA_OPT_CFLAGS)" TESTOPTS="$(TESTOPTS)"'\'; \
 	  echo 'echo DONE'; \
@@ -616,7 +624,7 @@ else
 	chmod 755 $(buildd_static)/run_tests
 	@echo "BEGIN test static"
 	mkdir -p $(TEST_DIR)/static/.local/lib/$(PVER)/site-packages
-	-cd $(buildd_static) && HOME=$(TEST_DIR)/static time xvfb-run -a -e xvfb-run.log ./run_tests
+	cd $(buildd_static) && HOME=$(TEST_DIR)/static time xvfb-run -a -e xvfb-run.log ./run_tests
 	find $(TEST_DIR)/static
 	rm -rf $(TEST_DIR)/static
 	@echo "END test static"
@@ -624,6 +632,7 @@ else
 	( \
 	  echo '#! /bin/sh'; \
 	  echo 'set -x'; \
+	  echo 'set -e'; \
 	  echo 'export $(SET_LOCPATH)'; \
 	  echo '$(buildd_static)/python $(CURDIR)/debian/script.py test_results '\''make test EXTRA_CFLAGS="$(EXTRA_OPT_CFLAGS)" TESTOPTS="$(TESTOPTS)"'\'; \
 	  echo 'echo DONE'; \
@@ -631,7 +640,7 @@ else
 	chmod 755 $(buildd_shared)/run_tests
 	@echo "BEGIN test shared"
 	mkdir -p $(TEST_DIR)/shared/.local/lib/$(PVER)/site-packages
-	-cd $(buildd_shared) && HOME=$(TEST_DIR)/shared time xvfb-run -a -e xvfb-run.log ./run_tests
+	cd $(buildd_shared) && HOME=$(TEST_DIR)/shared time xvfb-run -a -e xvfb-run.log ./run_tests
 	find $(TEST_DIR)/shared
 	rm -rf $(TEST_DIR)/shared
 	@echo "END test shared"

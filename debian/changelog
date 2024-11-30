@@ -1,3 +1,37 @@
+python3.9 (3.9.2-1+deb11u1) bullseye-security; urgency=medium
+
+  * Non-maintainer upload by the LTS Team.
+  * CVE-2015-20107: The mailcap module did not add escape characters
+    into commands discovered in the system mailcap file
+  * CVE-2020-10735: Prevent DoS with very large int
+  * CVE-2021-3426: Remove the pydoc getfile feature which
+    could be abused to read arbitrary files on the disk
+  * CVE-2021-3733: Regular Expression Denial of Service in urllib's
+    AbstractBasicAuthHandler class
+  * CVE-2021-3737: Infinite loop in the HTTP client code
+  * CVE-2021-4189: Make ftplib not trust the PASV response
+  * CVE-2021-28861: Open redirection vulnerability in http.server
+  * CVE-2021-29921: Leading zeros in IPv4 addresses are no longer tolerated
+  * CVE-2022-42919: Don't use Linux abstract sockets for multiprocessing
+  * CVE-2022-45061: Quadratic time in the IDNA decoder
+  * CVE-2023-6597: tempfile.TemporaryDirectory failure to remove dir
+  * CVE-2023-24329: Strip C0 control and space chars in urlsplit 
+  * CVE-2023-27043: Reject malformed addresses in email.parseaddr()
+  * CVE-2023-40217: ssl.SSLSocket bypass of the TLS handshake
+  * CVE-2024-0397: Race condition in ssl.SSLContext
+  * CVE-2024-0450: quoted-overlap zipbomb DoS
+  * CVE-2024-4032: Incorrect information about private addresses
+    in the ipaddress module
+  * CVE-2024-6232: ReDoS when parsing tarfile headers
+  * CVE-2024-6923: Encode newlines in headers in the email module
+  * CVE-2024-7592: Quadratic complexity parsing cookies with backslashes
+  * CVE-2024-8088: Infinite loop when iterating over zip archive entry names
+  * CVE-2024-9287: venv activation scripts did't quote paths
+  * CVE-2024-11168: urllib functions improperly validated bracketed hosts
+  * Fix build test failures and make them fatal.
+
+ -- Adrian Bunk <bunk@debian.org>  Fri, 29 Nov 2024 19:38:21 +0200
+
 python3.9 (3.9.2-1) unstable; urgency=medium
 
   * Python 3.9.2 release. No changes since 3.9.2~rc1-1.
