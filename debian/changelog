@@ -1,3 +1,10 @@
+python3.9 (3.9.2-1+deb11u2) bullseye-security; urgency=medium
+
+  * Non-maintainer upload by the LTS Team.
+  * Fix the binary-all tests.
+
+ -- Adrian Bunk <bunk@debian.org>  Sun, 01 Dec 2024 14:12:57 +0200
+
 python3.9 (3.9.2-1+deb11u1) bullseye-security; urgency=medium
 
   * Non-maintainer upload by the LTS Team.
@@ -15,7 +22,7 @@ python3.9 (3.9.2-1+deb11u1) bullseye-security; urgency=medium
   * CVE-2022-42919: Don't use Linux abstract sockets for multiprocessing
   * CVE-2022-45061: Quadratic time in the IDNA decoder
   * CVE-2023-6597: tempfile.TemporaryDirectory failure to remove dir
-  * CVE-2023-24329: Strip C0 control and space chars in urlsplit 
+  * CVE-2023-24329: Strip C0 control and space chars in urlsplit
   * CVE-2023-27043: Reject malformed addresses in email.parseaddr()
   * CVE-2023-40217: ssl.SSLSocket bypass of the TLS handshake
   * CVE-2024-0397: Race condition in ssl.SSLContext

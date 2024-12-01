@@ -289,7 +289,7 @@ d_ldbg	:= debian/$(p_ldbg)
 d_ltst	:= debian/$(p_ltst)
 
 build-arch: stamps/stamp-build
-build-indep: stamps/stamp-build-doc
+build-indep: build-arch stamps/stamp-build-doc
 build: build-arch
 stamps/stamp-build: stamps/stamp-build-static stamps/stamp-mincheck \
     stamps/stamp-build-shared stamps/stamp-build-debug \
