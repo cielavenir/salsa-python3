@@ -1,3 +1,9 @@
+python3.11 (3.11.2-6+deb12u5) UNRELEASED; urgency=medium
+
+  * Apply upstream patch to allow mock.autospec(wrap=True) to work.
+
+ -- Stefano Rivera <stefanor@debian.org>  Sun, 01 Dec 2024 15:26:35 -0400
+
 python3.11 (3.11.2-6+deb12u4) bookworm; urgency=medium
 
   * Fix zipfile.Path regression introduced by 3.11.2-6+deb12u3
