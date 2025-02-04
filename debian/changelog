@@ -5,6 +5,8 @@ python3.13 (3.13.2-1) UNRELEASED; urgency=medium
   * Raise a more helpful ImportError in the turtle module. LP: #2093393.
   * Replace locale-module.patch with something to the change that landed
     upstream, and just missed 3.13.2.
+  * Patch: update manpage, it has been neglected for a few releases.
+    Closes: #1095052
 
  -- Stefano Rivera <stefanor@debian.org>  Fri, 10 Jan 2025 10:44:16 -0400
 
