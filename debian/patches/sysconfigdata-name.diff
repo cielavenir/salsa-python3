@@ -18,7 +18,7 @@ Forwarded: no
  
 --- a/Makefile.pre.in
 +++ b/Makefile.pre.in
-@@ -2341,8 +2341,10 @@
+@@ -2342,8 +2342,10 @@
  			esac; \
  		done; \
  	done
