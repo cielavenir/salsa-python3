@@ -25,7 +25,6 @@ local-doc-references.diff
 #build-math-object.diff
 argparse-no-shutil.diff
 sysconfigdata-name.diff
-sphinx3.diff
 destshared-location.diff
 fix-py_compile.diff
 ntpath-import.diff
