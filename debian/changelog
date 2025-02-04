@@ -1,6 +1,7 @@
 python3.13 (3.13.2-1) UNRELEASED; urgency=medium
 
   * Python 3.13.2.
+  * Refresh patches.
   * Raise a more helpful ImportError in the turtle module. LP: #2093393.
 
  -- Stefano Rivera <stefanor@debian.org>  Fri, 10 Jan 2025 10:44:16 -0400

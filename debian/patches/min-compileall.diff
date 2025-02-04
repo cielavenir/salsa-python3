@@ -3,7 +3,7 @@ Description: Avoid tripping over the multiprocessing import in compileall
 Forwarded: not-needed
 --- a/Lib/compileall.py
 +++ b/Lib/compileall.py
-@@ -97,10 +97,13 @@ def compile_dir(dir, maxlevels=None, ddi
+@@ -97,10 +97,13 @@
      files = _walk_dir(dir, quiet=quiet, maxlevels=maxlevels)
      success = True
      if workers != 1 and ProcessPoolExecutor is not None:
