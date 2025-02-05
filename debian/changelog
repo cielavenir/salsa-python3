@@ -7,6 +7,7 @@ python3.13 (3.13.2-1) UNRELEASED; urgency=medium
     upstream, and just missed 3.13.2.
   * Patch: update manpage, it has been neglected for a few releases.
     Closes: #1095052
+  * Update symbols.
 
  -- Stefano Rivera <stefanor@debian.org>  Fri, 10 Jan 2025 10:44:16 -0400
 

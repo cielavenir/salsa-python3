@@ -1322,6 +1322,7 @@
  _PyErr_ProgramDecodedTextObject@Base @SVER@
  _PyErr_SetFromPyStatus@Base @SVER@
  _PyErr_SetKeyError@Base @SVER@
+ _PyErr_SetLocaleString@Base @SVER@
  _PyErr_SetString@Base @SVER@
  _PyEvalFramePushAndInit@Base @SVER@
  _PyEval_AddPendingCall@Base @SVER@
