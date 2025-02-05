@@ -1,4 +1,4 @@
-python3.12 (3.12.9-1) UNRELEASED; urgency=medium
+python3.12 (3.12.9-1) unstable; urgency=medium
 
   [ Stefano Rivera ]
   * Python 3.12.9 release.
@@ -9,7 +9,7 @@ python3.12 (3.12.9-1) UNRELEASED; urgency=medium
   [ Matthias Klose ]
   * Update VCS attributes.
 
- -- Matthias Klose <doko@debian.org>  Sat, 11 Jan 2025 11:32:10 +0100
+ -- Stefano Rivera <stefanor@debian.org>  Tue, 04 Feb 2025 21:31:18 -0400
 
 python3.12 (3.12.8-5) unstable; urgency=medium
 
