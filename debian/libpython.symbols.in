@@ -1270,6 +1270,7 @@
  _PyErr_SetFromPyStatus@Base @SVER@
  _PyErr_SetHandledException@Base @SVER@
  _PyErr_SetKeyError@Base @SVER@
+ _PyErr_SetLocaleString@Base @SVER@
  _PyErr_SetNone@Base @SVER@
  _PyErr_SetObject@Base @SVER@
  _PyErr_SetString@Base @SVER@

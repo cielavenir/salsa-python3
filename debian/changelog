@@ -4,6 +4,7 @@ python3.12 (3.12.9-1) UNRELEASED; urgency=medium
   * Python 3.12.9 release.
   * Refresh patches.
   * Drop patch sphinx3, superseded upstream in 3.10.
+  * Update symbols.
 
   [ Matthias Klose ]
   * Update VCS attributes.
