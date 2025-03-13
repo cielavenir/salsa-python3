@@ -1,8 +1,7 @@
-#git-updates.diff
-#patchlevel-noplus.diff
+git-updates.diff
+patchlevel-noplus.diff
 deb-locations.diff
 distutils-install-layout.diff
-locale-module.diff
 sysconfig-debian-schemes.diff
 tkinter-import.diff
 gdbm-import.diff
@@ -14,7 +13,6 @@ disable-sem-check.diff
 #lto-link-flags.diff
 multiarch.diff
 ensurepip-disabled.diff
-local-doc-references.diff
 destshared-location.diff
 min-tempfile.diff
 min-lib-argparse.diff
@@ -27,4 +25,3 @@ test-freeze-strip-libdir.diff
 stable-abi-multiarch.diff
 m68k-alignment-fix.diff
 issue127330.diff
-update-manpage.patch

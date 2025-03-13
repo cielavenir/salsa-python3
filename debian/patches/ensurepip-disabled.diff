@@ -6,7 +6,7 @@ Forwarded: not-needed
 
 --- a/Lib/ensurepip/__init__.py
 +++ b/Lib/ensurepip/__init__.py
-@@ -8,6 +8,34 @@
+@@ -8,6 +8,34 @@ from importlib import resources
  from pathlib import Path
  from shutil import copy2
  
@@ -40,8 +40,8 @@ Forwarded: not-needed
 +
  
  __all__ = ["version", "bootstrap"]
- _PIP_VERSION = "24.3.1"
-@@ -130,6 +158,11 @@
+ _PIP_VERSION = "25.0.1"
+@@ -130,6 +158,11 @@ def _bootstrap(*, root=None, upgrade=Fal
  
      Note that calling this function will alter both sys.path and os.environ.
      """
@@ -55,7 +55,7 @@ Forwarded: not-needed
  
 --- a/Lib/venv/__init__.py
 +++ b/Lib/venv/__init__.py
-@@ -443,8 +443,26 @@
+@@ -443,8 +443,26 @@ class EnvBuilder:
  
      def _setup_pip(self, context):
          """Installs or upgrades pip in a virtual environment"""

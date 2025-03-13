@@ -1,8 +1,12 @@
-python3.13 (3.13.2-2) UNRELEASED; urgency=medium
+python3.13 (3.13.2-2ubuntu1) UNRELEASED; urgency=medium
 
+  [ Stefano Rivera ]
   * Replace update-manpage.patch with the version that landed upstream.
 
- -- Stefano Rivera <stefanor@debian.org>  Fri, 14 Feb 2025 12:35:32 -0400
+  [ Matthias Klose ]
+  * Update to the 3.13 branch 2025-03-13.
+
+ -- Matthias Klose <doko@debian.org>  Thu, 13 Mar 2025 12:45:22 +0100
 
 python3.13 (3.13.2-1) unstable; urgency=medium
 
