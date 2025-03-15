@@ -1,6 +1,7 @@
 python3.12 (3.12.9-2) UNRELEASED; urgency=medium
 
   * Generalize os testing in debian/rules (Samuel Thibault). Closes: #1095262.
+  * python3.12-full: Drop dependency on python3.12-lib2to3.
 
  -- Matthias Klose <doko@debian.org>  Sat, 15 Mar 2025 13:41:51 +0100
 
