@@ -26,3 +26,4 @@ stable-abi-multiarch.diff
 m68k-alignment-fix.diff
 issue127330.diff
 no-sphinx-8.2.diff
+man-page-fixes.diff
