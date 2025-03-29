@@ -3,6 +3,7 @@ python3.13 (3.13.2-3) unstable; urgency=medium
   * Update to the 3.13 branch 2025-03-29.
   * Editorial changes for the python man page (Bjarni Ingi Gislason).
     Closes: #1101406.
+  * Update the min-tempfile patch for 3.13. Closes: #1098680.
 
  -- Matthias Klose <doko@debian.org>  Sat, 29 Mar 2025 11:04:43 +0100
 

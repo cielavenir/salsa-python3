@@ -8,7 +8,7 @@ Forwarded: not-needed
 
 --- a/Lib/tempfile.py
 +++ b/Lib/tempfile.py
-@@ -40,7 +40,146 @@ import functools as _functools
+@@ -40,7 +40,198 @@ import functools as _functools
  import warnings as _warnings
  import io as _io
  import os as _os
@@ -19,144 +19,196 @@ Forwarded: not-needed
 +except ImportError:
 +  import sys as _sys
 +  import stat as _stat
++
 +  # version vulnerable to race conditions
-+  def _rmtree_unsafe(path, onerror):
-+    try:
-+        if _os.path.islink(path):
-+            # symlinks to directories are forbidden, see bug #1669
-+            raise OSError("Cannot call rmtree on a symbolic link")
-+    except OSError:
-+        onerror(_os.path.islink, path, _sys.exc_info())
-+        # can't continue even if onerror hook returns
-+        return
-+    names = []
-+    try:
-+        names = _os.listdir(path)
-+    except OSError:
-+        onerror(_os.listdir, path, _sys.exc_info())
-+    for name in names:
-+        fullname = _os.path.join(path, name)
-+        try:
-+            mode = _os.lstat(fullname).st_mode
-+        except OSError:
-+            mode = 0
-+        if _stat.S_ISDIR(mode):
-+            _rmtree_unsafe(fullname, onerror)
-+        else:
-+            try:
-+                _os.unlink(fullname)
-+            except OSError:
-+                onerror(_os.unlink, fullname, _sys.exc_info())
-+    try:
-+        _os.rmdir(path)
-+    except OSError:
-+        onerror(_os.rmdir, path, _sys.exc_info())
++  def _rmtree_unsafe(path, onexc):
++      def onerror(err):
++          if not isinstance(err, FileNotFoundError):
++              onexc(os.scandir, err.filename, err)
++      results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
++      for dirpath, dirnames, filenames in results:
++          for name in dirnames:
++              fullname = os.path.join(dirpath, name)
++              try:
++                  os.rmdir(fullname)
++              except FileNotFoundError:
++                  continue
++              except OSError as err:
++                  onexc(os.rmdir, fullname, err)
++          for name in filenames:
++              fullname = os.path.join(dirpath, name)
++              try:
++                  os.unlink(fullname)
++              except FileNotFoundError:
++                  continue
++              except OSError as err:
++                  onexc(os.unlink, fullname, err)
++      try:
++          os.rmdir(path)
++      except FileNotFoundError:
++          pass
++      except OSError as err:
++          onexc(os.rmdir, path, err)
 +
 +  # Version using fd-based APIs to protect against races
-+  def _rmtree_safe_fd(topfd, path, onerror):
-+    names = []
-+    try:
-+        names = _os.listdir(topfd)
-+    except OSError as err:
-+        err.filename = path
-+        onerror(_os.listdir, path, _sys.exc_info())
-+    for name in names:
-+        fullname = _os.path.join(path, name)
-+        try:
-+            orig_st = _os.stat(name, dir_fd=topfd, follow_symlinks=False)
-+            mode = orig_st.st_mode
-+        except OSError:
-+            mode = 0
-+        if _stat.S_ISDIR(mode):
-+            try:
-+                dirfd = _os.open(name, _os.O_RDONLY, dir_fd=topfd)
-+            except OSError:
-+                onerror(_os.open, fullname, _sys.exc_info())
-+            else:
-+                try:
-+                    if _os.path.samestat(orig_st, _os.fstat(dirfd)):
-+                        _rmtree_safe_fd(dirfd, fullname, onerror)
-+                        try:
-+                            _os.rmdir(name, dir_fd=topfd)
-+                        except OSError:
-+                            onerror(_os.rmdir, fullname, _sys.exc_info())
-+                    else:
-+                        try:
-+                            # This can only happen if someone replaces
-+                            # a directory with a symlink after the call to
-+                            # stat.S_ISDIR above.
-+                            raise OSError("Cannot call rmtree on a symbolic "
-+                                          "link")
-+                        except OSError:
-+                            onerror(_os.path.islink, fullname, _sys.exc_info())
-+                finally:
-+                    _os.close(dirfd)
-+        else:
-+            try:
-+                _os.unlink(name, dir_fd=topfd)
-+            except OSError:
-+                onerror(_os.unlink, fullname, _sys.exc_info())
++  def _rmtree_safe_fd(stack, onexc):
++      # Each stack item has four elements:
++      # * func: The first operation to perform: os.lstat, os.close or os.rmdir.
++      #   Walking a directory starts with an os.lstat() to detect symlinks; in
++      #   this case, func is updated before subsequent operations and passed to
++      #   onexc() if an error occurs.
++      # * dirfd: Open file descriptor, or None if we're processing the top-level
++      #   directory given to rmtree() and the user didn't supply dir_fd.
++      # * path: Path of file to operate upon. This is passed to onexc() if an
++      #   error occurs.
++      # * orig_entry: os.DirEntry, or None if we're processing the top-level
++      #   directory given to rmtree(). We used the cached stat() of the entry to
++      #   save a call to os.lstat() when walking subdirectories.
++      func, dirfd, path, orig_entry = stack.pop()
++      name = path if orig_entry is None else orig_entry.name
++      try:
++          if func is os.close:
++              os.close(dirfd)
++              return
++          if func is os.rmdir:
++              os.rmdir(name, dir_fd=dirfd)
++              return
 +
-+  _use_fd_functions = ({_os.open, _os.stat, _os.unlink, _os.rmdir} <=
-+                     _os.supports_dir_fd and
-+                     _os.listdir in _os.supports_fd and
-+                     _os.stat in _os.supports_follow_symlinks)
++          # Note: To guard against symlink races, we use the standard
++          # lstat()/open()/fstat() trick.
++          assert func is os.lstat
++          if orig_entry is None:
++              orig_st = os.lstat(name, dir_fd=dirfd)
++          else:
++              orig_st = orig_entry.stat(follow_symlinks=False)
 +
-+  def _rmtree(path, ignore_errors=False, onerror=None):
-+    """Recursively delete a directory tree.
++          func = os.open  # For error reporting.
++          topfd = os.open(name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=dirfd)
 +
-+    If ignore_errors is set, errors are ignored; otherwise, if onerror
-+    is set, it is called to handle the error with arguments (func,
-+    path, exc_info) where func is platform and implementation dependent;
-+    path is the argument to that function that caused it to fail; and
-+    exc_info is a tuple returned by sys.exc_info().  If ignore_errors
-+    is false and onerror is None, an exception is raised.
++          func = os.path.islink  # For error reporting.
++          try:
++              if not os.path.samestat(orig_st, os.fstat(topfd)):
++                  # Symlinks to directories are forbidden, see GH-46010.
++                  raise OSError("Cannot call rmtree on a symbolic link")
++              stack.append((os.rmdir, dirfd, path, orig_entry))
++          finally:
++              stack.append((os.close, topfd, path, orig_entry))
 +
-+    """
-+    if ignore_errors:
-+        def onerror(*args):
-+            pass
-+    elif onerror is None:
-+        def onerror(*args):
-+            raise
-+    if _use_fd_functions:
-+        # While the unsafe rmtree works fine on bytes, the fd based does not.
-+        if isinstance(path, bytes):
-+            path = _os.fsdecode(path)
-+        # Note: To guard against symlink races, we use the standard
-+        # lstat()/open()/fstat() trick.
-+        try:
-+            orig_st = _os.lstat(path)
-+        except Exception:
-+            onerror(_os.lstat, path, _sys.exc_info())
-+            return
-+        try:
-+            fd = _os.open(path, _os.O_RDONLY)
-+        except Exception:
-+            onerror(_os.lstat, path, _sys.exc_info())
-+            return
-+        try:
-+            if _os.path.samestat(orig_st, _os.fstat(fd)):
-+                _rmtree_safe_fd(fd, path, onerror)
-+                try:
-+                    _os.rmdir(path)
-+                except OSError:
-+                    onerror(_os.rmdir, path, _sys.exc_info())
-+            else:
-+                try:
-+                    # symlinks to directories are forbidden, see bug #1669
-+                    raise OSError("Cannot call rmtree on a symbolic link")
-+                except OSError:
-+                    onerror(_os.path.islink, path, _sys.exc_info())
-+        finally:
-+            _os.close(fd)
-+    else:
-+        return _rmtree_unsafe(path, onerror)
++          func = os.scandir  # For error reporting.
++          with os.scandir(topfd) as scandir_it:
++              entries = list(scandir_it)
++          for entry in entries:
++              fullname = os.path.join(path, entry.name)
++              try:
++                  if entry.is_dir(follow_symlinks=False):
++                      # Traverse into sub-directory.
++                      stack.append((os.lstat, topfd, fullname, entry))
++                      continue
++              except FileNotFoundError:
++                  continue
++              except OSError:
++                  pass
++              try:
++                  os.unlink(entry.name, dir_fd=topfd)
++              except FileNotFoundError:
++                  continue
++              except OSError as err:
++                  onexc(os.unlink, fullname, err)
++      except FileNotFoundError as err:
++          if orig_entry is None or func is os.close:
++              err.filename = path
++              onexc(func, path, err)
++      except OSError as err:
++          err.filename = path
++          onexc(func, path, err)
++
++  _use_fd_functions = ({os.open, os.stat, os.unlink, os.rmdir} <=
++                       os.supports_dir_fd and
++                       os.scandir in os.supports_fd and
++                       os.stat in os.supports_follow_symlinks)
++
++  def _rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None):
++      """Recursively delete a directory tree.
++
++      If dir_fd is not None, it should be a file descriptor open to a directory;
++      path will then be relative to that directory.
++      dir_fd may not be implemented on your platform.
++      If it is unavailable, using it will raise a NotImplementedError.
++
++      If ignore_errors is set, errors are ignored; otherwise, if onexc or
++      onerror is set, it is called to handle the error with arguments (func,
++      path, exc_info) where func is platform and implementation dependent;
++      path is the argument to that function that caused it to fail; and
++      the value of exc_info describes the exception. For onexc it is the
++      exception instance, and for onerror it is a tuple as returned by
++      sys.exc_info().  If ignore_errors is false and both onexc and
++      onerror are None, the exception is reraised.
++
++      onerror is deprecated and only remains for backwards compatibility.
++      If both onerror and onexc are set, onerror is ignored and onexc is used.
++      """
++
++      sys.audit("tempfile._rmtree", path, dir_fd)
++      if ignore_errors:
++          def onexc(*args):
++              pass
++      elif onerror is None and onexc is None:
++          def onexc(*args):
++              raise
++      elif onexc is None:
++          if onerror is None:
++              def onexc(*args):
++                  raise
++          else:
++              # delegate to onerror
++              def onexc(*args):
++                  func, path, exc = args
++                  if exc is None:
++                      exc_info = None, None, None
++                  else:
++                      exc_info = type(exc), exc, exc.__traceback__
++                  return onerror(func, path, exc_info)
++
++      if _use_fd_functions:
++          # While the unsafe rmtree works fine on bytes, the fd based does not.
++          if isinstance(path, bytes):
++              path = os.fsdecode(path)
++          stack = [(os.lstat, dir_fd, path, None)]
++          try:
++              while stack:
++                  _rmtree_safe_fd(stack, onexc)
++          finally:
++              # Close any file descriptors still on the stack.
++              while stack:
++                  func, fd, path, entry = stack.pop()
++                  if func is not os.close:
++                      continue
++                  try:
++                      os.close(fd)
++                  except OSError as err:
++                      onexc(os.close, path, err)
++      else:
++          if dir_fd is not None:
++              raise NotImplementedError("dir_fd unavailable on this platform")
++          try:
++              st = os.lstat(path)
++          except OSError as err:
++              onexc(os.lstat, path, err)
++              return
++          try:
++              if _rmtree_islink(st):
++                  # symlinks to directories are forbidden, see bug #1669
++                  raise OSError("Cannot call rmtree on a symbolic link")
++          except OSError as err:
++              onexc(os.path.islink, path, err)
++              # can't continue even if onexc hook returns
++              return
++          return _rmtree_unsafe(path, onexc)
 +
  import errno as _errno
  from random import Random as _Random
  import sys as _sys
-@@ -927,7 +1066,7 @@ class TemporaryDirectory:
+@@ -931,7 +1122,7 @@ class TemporaryDirectory:
                  if not ignore_errors:
                      raise
  
