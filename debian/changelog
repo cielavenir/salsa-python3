@@ -1,3 +1,9 @@
+python3.13 (3.13.3-3) UNRELEASED; urgency=medium
+
+  * Update control.in for the changes in 3.13.3-2.
+
+ -- Stefano Rivera <stefanor@debian.org>  Sat, 12 Apr 2025 17:11:46 -0400
+
 python3.13 (3.13.3-2) unstable; urgency=medium
 
   * Drop depends and test depends on python3-wheel-whl, setuptools has native
