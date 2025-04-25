@@ -2,6 +2,7 @@ python3.13 (3.13.3-3) UNRELEASED; urgency=medium
 
   * Update control.in for the changes in 3.13.3-2.
   * Replace no-wheel-whl.diff with upstream version.
+  * Patch: Use shutil.which() in missing_compiler_executable().
 
  -- Stefano Rivera <stefanor@debian.org>  Sat, 12 Apr 2025 17:11:46 -0400
 

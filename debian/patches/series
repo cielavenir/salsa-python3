@@ -28,3 +28,4 @@ issue127330.diff
 no-sphinx-8.2.diff
 man-page-fixes.diff
 no-wheel-whl.diff
+shutil-which.patch
