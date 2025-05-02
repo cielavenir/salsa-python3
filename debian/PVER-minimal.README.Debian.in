@@ -11,6 +11,7 @@ are:
   __future__		module
   _abc			extension
   _ast			extension
+  _ast_unparse		module
   _bisect		extension
   _blake2		extension
   _bytesio		builtin
@@ -64,6 +65,7 @@ are:
   _warnings		builtin
   configparser		module
   abc			module
+  annotationlib		module
   argparse		module
   array			extension
   ast			module

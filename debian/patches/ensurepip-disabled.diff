@@ -55,7 +55,7 @@ Forwarded: not-needed
  
 --- a/Lib/venv/__init__.py
 +++ b/Lib/venv/__init__.py
-@@ -443,8 +443,26 @@ class EnvBuilder:
+@@ -455,8 +455,26 @@ class EnvBuilder:
  
      def _setup_pip(self, context):
          """Installs or upgrades pip in a virtual environment"""

@@ -208,7 +208,7 @@ Forwarded: not-needed
  import errno as _errno
  from random import Random as _Random
  import sys as _sys
-@@ -931,7 +1122,7 @@ class TemporaryDirectory:
+@@ -951,7 +1142,7 @@ class TemporaryDirectory:
                  if not ignore_errors:
                      raise
  

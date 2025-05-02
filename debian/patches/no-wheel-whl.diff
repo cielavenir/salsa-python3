@@ -20,7 +20,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
  delete mode 100644 Lib/test/wheeldata/wheel-0.43.0-py3-none-any.whl
 --- a/Lib/test/support/__init__.py
 +++ b/Lib/test/support/__init__.py
-@@ -2360,7 +2360,7 @@
+@@ -2415,7 +2415,7 @@ def _findwheel(pkgname):
      filenames = os.listdir(wheel_dir)
      filenames = sorted(filenames, reverse=True)  # approximate "newest" first
      for filename in filenames:
@@ -29,7 +29,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
          if not filename.endswith(".whl"):
              continue
          prefix = pkgname + '-'
-@@ -2369,16 +2369,16 @@
+@@ -2424,16 +2424,16 @@ def _findwheel(pkgname):
      raise FileNotFoundError(f"No wheel for {pkgname} found in {wheel_dir}")
  
  
@@ -50,7 +50,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
              print()
              print('Run:', ' '.join(map(shlex.quote, cmd)))
              subprocess.run(cmd, check=True)
-@@ -2402,10 +2402,10 @@
+@@ -2457,10 +2457,10 @@ def setup_venv_with_pip_setuptools_wheel
          else:
              python = os.path.join(venv, 'bin', python_exe)
  
@@ -65,7 +65,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
          yield python
 --- a/Lib/test/test_cext/__init__.py
 +++ b/Lib/test/test_cext/__init__.py
-@@ -50,7 +50,7 @@
+@@ -53,7 +53,7 @@ class TestExt(unittest.TestCase):
  
      def check_build(self, extension_name, std=None, limited=False):
          venv_dir = 'env'
@@ -76,7 +76,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
  
 --- a/Lib/test/test_cppext/__init__.py
 +++ b/Lib/test/test_cppext/__init__.py
-@@ -47,7 +47,7 @@
+@@ -54,7 +54,7 @@ class TestCPPExt(unittest.TestCase):
  
      def check_build(self, extension_name, std=None, limited=False):
          venv_dir = 'env'
@@ -87,7 +87,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
  
 --- a/Lib/test/test_peg_generator/test_c_parser.py
 +++ b/Lib/test/test_peg_generator/test_c_parser.py
-@@ -99,7 +99,7 @@
+@@ -99,7 +99,7 @@ class TestCParser(unittest.TestCase):
          cls.addClassCleanup(shutil.rmtree, cls.library_dir)
  
          with contextlib.ExitStack() as stack:

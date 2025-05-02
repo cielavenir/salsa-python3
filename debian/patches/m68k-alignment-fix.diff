@@ -3,10 +3,10 @@ Description: Enforce 4-byte alignment on m68k
 Author: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Bug-Debian: https://bugs.debian.org/1087600
 Forwarded: not-needed
---- a/Include/internal/pycore_gc.h
-+++ b/Include/internal/pycore_gc.h
-@@ -19,7 +19,7 @@ typedef struct {
-     // Pointer to previous object in the list.
+--- a/Include/internal/pycore_interp_structs.h
++++ b/Include/internal/pycore_interp_structs.h
+@@ -164,7 +164,7 @@ typedef struct {
+     // Tagged pointer to previous object in the list.
      // Lowest two bits are used for flags documented later.
      uintptr_t _gc_prev;
 -} PyGC_Head;

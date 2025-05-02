@@ -106,7 +106,7 @@ def reduce_depgraph(dg):
 
 # guarded imports, which don't need to be included in python-minimal
 excluded_imports = {
-    'argparse': set(('gettext', 'shutil')),
+    'argparse': set(('difflib', 'gettext', 'shutil')),
     'codecs': set(('encodings',)),
     'collections': set(('cPickle', 'pickle', 'doctest')),
     'compileall': set(('concurrent', 'multiprocessing')),

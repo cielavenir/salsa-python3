@@ -1,3 +1,10 @@
+python3.14 (3.14.0~a7-1) experimental; urgency=medium
+
+  * Python 3.14.0 alpha7.
+  * Add to python-minimal: _ast_unparse, annotationlib.
+
+ -- Matthias Klose <doko@debian.org>  Fri, 02 May 2025 15:56:09 +0200
+
 python3.13 (3.13.3-3) UNRELEASED; urgency=medium
 
   * Update control.in for the changes in 3.13.3-2.

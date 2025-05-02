@@ -16,7 +16,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
 
 --- a/Lib/test/support/__init__.py
 +++ b/Lib/test/support/__init__.py
-@@ -1893,8 +1893,9 @@
+@@ -1940,8 +1940,9 @@ def missing_compiler_executable(cmd_name
      missing.
  
      """
@@ -27,7 +27,7 @@ Bug-upstream: https://github.com/python/cpython/issues/132415
  
      compiler = ccompiler.new_compiler()
      sysconfig.customize_compiler(compiler)
-@@ -1913,7 +1914,7 @@
+@@ -1960,7 +1961,7 @@ def missing_compiler_executable(cmd_name
                      "the '%s' executable is not configured" % name
          elif not cmd:
              continue

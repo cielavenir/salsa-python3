@@ -39,6 +39,7 @@
  PyBytes_FromObject@Base @SVER@
  PyBytes_FromString@Base @SVER@
  PyBytes_FromStringAndSize@Base @SVER@
+ PyBytes_Join@Base @SVER@
  PyBytes_Repr@Base @SVER@
  PyBytes_Size@Base @SVER@
  PyBytes_Type@Base @SVER@
@@ -112,9 +113,13 @@
  PyComplex_RealAsDouble@Base @SVER@
  PyComplex_Type@Base @SVER@
  PyConfig_Clear@Base @SVER@
+ PyConfig_Get@Base @SVER@
+ PyConfig_GetInt@Base @SVER@
  PyConfig_InitIsolatedConfig@Base @SVER@
  PyConfig_InitPythonConfig@Base @SVER@
+ PyConfig_Names@Base @SVER@
  PyConfig_Read@Base @SVER@
+ PyConfig_Set@Base @SVER@
  PyConfig_SetArgv@Base @SVER@
  PyConfig_SetBytesArgv@Base @SVER@
  PyConfig_SetBytesString@Base @SVER@
@@ -126,6 +131,8 @@
  PyContextVar_Reset@Base @SVER@
  PyContextVar_Set@Base @SVER@
  PyContextVar_Type@Base @SVER@
+ PyContext_AddWatcher@Base @SVER@
+ PyContext_ClearWatcher@Base @SVER@
  PyContext_Copy@Base @SVER@
  PyContext_CopyCurrent@Base @SVER@
  PyContext_Enter@Base @SVER@
@@ -439,12 +446,27 @@
  PyImport_ImportFrozenModule@Base @SVER@
  PyImport_ImportFrozenModuleObject@Base @SVER@
  PyImport_ImportModule@Base @SVER@
+ PyImport_ImportModuleAttr@Base @SVER@
+ PyImport_ImportModuleAttrString@Base @SVER@
  PyImport_ImportModuleLevel@Base @SVER@
  PyImport_ImportModuleLevelObject@Base @SVER@
  PyImport_ImportModuleNoBlock@Base @SVER@
  PyImport_Inittab@Base @SVER@
  PyImport_ReloadModule@Base @SVER@
  PyIndex_Check@Base @SVER@
+ PyInitConfig_AddModule@Base @SVER@
+ PyInitConfig_Create@Base @SVER@
+ PyInitConfig_Free@Base @SVER@
+ PyInitConfig_FreeStrList@Base @SVER@
+ PyInitConfig_GetError@Base @SVER@
+ PyInitConfig_GetExitCode@Base @SVER@
+ PyInitConfig_GetInt@Base @SVER@
+ PyInitConfig_GetStr@Base @SVER@
+ PyInitConfig_GetStrList@Base @SVER@
+ PyInitConfig_HasOption@Base @SVER@
+ PyInitConfig_SetInt@Base @SVER@
+ PyInitConfig_SetStr@Base @SVER@
+ PyInitConfig_SetStrList@Base @SVER@
  PyInit__abc@Base @SVER@
  PyInit__ast@Base @SVER@
  PyInit__bisect@Base @SVER@
@@ -513,6 +535,7 @@
  PyInterpreterState_ThreadHead@Base @SVER@
  PyIter_Check@Base @SVER@
  PyIter_Next@Base @SVER@
+ PyIter_NextItem@Base @SVER@
  PyIter_Send@Base @SVER@
  PyListIter_Type@Base @SVER@
  PyListRevIter_Type@Base @SVER@
@@ -532,7 +555,12 @@
  PyList_Sort@Base @SVER@
  PyList_Type@Base @SVER@
  PyLongRangeIter_Type@Base @SVER@
+ PyLongWriter_Create@Base @SVER@
+ PyLongWriter_Discard@Base @SVER@
+ PyLongWriter_Finish@Base @SVER@
  PyLong_AsDouble@Base @SVER@
+ PyLong_AsInt32@Base @SVER@
+ PyLong_AsInt64@Base @SVER@
  PyLong_AsInt@Base @SVER@
  PyLong_AsLong@Base @SVER@
  PyLong_AsLongAndOverflow@Base @SVER@
@@ -541,24 +569,37 @@
  PyLong_AsNativeBytes@Base @SVER@
  PyLong_AsSize_t@Base @SVER@
  PyLong_AsSsize_t@Base @SVER@
+ PyLong_AsUInt32@Base @SVER@
+ PyLong_AsUInt64@Base @SVER@
  PyLong_AsUnsignedLong@Base @SVER@
  PyLong_AsUnsignedLongLong@Base @SVER@
  PyLong_AsUnsignedLongLongMask@Base @SVER@
  PyLong_AsUnsignedLongMask@Base @SVER@
  PyLong_AsVoidPtr@Base @SVER@
+ PyLong_Export@Base @SVER@
+ PyLong_FreeExport@Base @SVER@
  PyLong_FromDouble@Base @SVER@
+ PyLong_FromInt32@Base @SVER@
+ PyLong_FromInt64@Base @SVER@
  PyLong_FromLong@Base @SVER@
  PyLong_FromLongLong@Base @SVER@
  PyLong_FromNativeBytes@Base @SVER@
  PyLong_FromSize_t@Base @SVER@
  PyLong_FromSsize_t@Base @SVER@
  PyLong_FromString@Base @SVER@
+ PyLong_FromUInt32@Base @SVER@
+ PyLong_FromUInt64@Base @SVER@
  PyLong_FromUnicodeObject@Base @SVER@
  PyLong_FromUnsignedLong@Base @SVER@
  PyLong_FromUnsignedLongLong@Base @SVER@
  PyLong_FromUnsignedNativeBytes@Base @SVER@
  PyLong_FromVoidPtr@Base @SVER@
  PyLong_GetInfo@Base @SVER@
+ PyLong_GetNativeLayout@Base @SVER@
+ PyLong_GetSign@Base @SVER@
+ PyLong_IsNegative@Base @SVER@
+ PyLong_IsPositive@Base @SVER@
+ PyLong_IsZero@Base @SVER@
  PyLong_Type@Base @SVER@
  PyMap_Type@Base @SVER@
  PyMapping_Check@Base @SVER@
@@ -962,12 +1003,14 @@
  PyType_AddWatcher@Base @SVER@
  PyType_ClearCache@Base @SVER@
  PyType_ClearWatcher@Base @SVER@
+ PyType_Freeze@Base @SVER@
  PyType_FromMetaclass@Base @SVER@
  PyType_FromModuleAndSpec@Base @SVER@
  PyType_FromSpec@Base @SVER@
  PyType_FromSpecWithBases@Base @SVER@
  PyType_GenericAlloc@Base @SVER@
  PyType_GenericNew@Base @SVER@
+ PyType_GetBaseByToken@Base @SVER@
  PyType_GetDict@Base @SVER@
  PyType_GetFlags@Base @SVER@
  PyType_GetFullyQualifiedName@Base @SVER@
@@ -1011,6 +1054,18 @@
  PyUnicodeTranslateError_SetEnd@Base @SVER@
  PyUnicodeTranslateError_SetReason@Base @SVER@
  PyUnicodeTranslateError_SetStart@Base @SVER@
+ PyUnicodeWriter_Create@Base @SVER@
+ PyUnicodeWriter_DecodeUTF8Stateful@Base @SVER@
+ PyUnicodeWriter_Discard@Base @SVER@
+ PyUnicodeWriter_Finish@Base @SVER@
+ PyUnicodeWriter_Format@Base @SVER@
+ PyUnicodeWriter_WriteChar@Base @SVER@
+ PyUnicodeWriter_WriteRepr@Base @SVER@
+ PyUnicodeWriter_WriteStr@Base @SVER@
+ PyUnicodeWriter_WriteSubstring@Base @SVER@
+ PyUnicodeWriter_WriteUCS4@Base @SVER@
+ PyUnicodeWriter_WriteUTF8@Base @SVER@
+ PyUnicodeWriter_WriteWideChar@Base @SVER@
  PyUnicode_Append@Base @SVER@
  PyUnicode_AppendAndDel@Base @SVER@
  PyUnicode_AsASCIIString@Base @SVER@
@@ -1039,6 +1094,7 @@
  PyUnicode_Contains@Base @SVER@
  PyUnicode_CopyCharacters@Base @SVER@
  PyUnicode_Count@Base @SVER@
+ PyUnicode_DATA@Base @SVER@
  PyUnicode_Decode@Base @SVER@
  PyUnicode_DecodeASCII@Base @SVER@
  PyUnicode_DecodeCharmap@Base @SVER@
@@ -1059,6 +1115,7 @@
  PyUnicode_DecodeUnicodeEscape@Base @SVER@
  PyUnicode_EncodeFSDefault@Base @SVER@
  PyUnicode_EncodeLocale@Base @SVER@
+ PyUnicode_Equal@Base @SVER@
  PyUnicode_EqualToUTF8@Base @SVER@
  PyUnicode_EqualToUTF8AndSize@Base @SVER@
  PyUnicode_FSConverter@Base @SVER@
@@ -1084,6 +1141,7 @@
  PyUnicode_InternInPlace@Base @SVER@
  PyUnicode_IsIdentifier@Base @SVER@
  PyUnicode_Join@Base @SVER@
+ PyUnicode_KIND@Base @SVER@
  PyUnicode_New@Base @SVER@
  PyUnicode_Partition@Base @SVER@
  PyUnicode_RPartition@Base @SVER@
@@ -1105,6 +1163,7 @@
  PyUnstable_Code_NewWithPosOnlyArgs@Base @SVER@
  PyUnstable_Code_SetExtra@Base @SVER@
  PyUnstable_CopyPerfMapFile@Base @SVER@
+ PyUnstable_EnableTryIncRef@Base @SVER@
  PyUnstable_Eval_RequestCodeExtraIndex@Base @SVER@
  PyUnstable_Exc_PrepReraiseStar@Base @SVER@
  PyUnstable_ExecutableKinds@Base @SVER@
@@ -1113,14 +1172,17 @@
  PyUnstable_InterpreterFrame_GetLasti@Base @SVER@
  PyUnstable_InterpreterFrame_GetLine@Base @SVER@
  PyUnstable_InterpreterState_GetMainModule@Base @SVER@
+ PyUnstable_IsImmortal@Base @SVER@
  PyUnstable_Long_CompactValue@Base @SVER@
  PyUnstable_Long_IsCompact@Base @SVER@
  PyUnstable_Object_ClearWeakRefsNoCallbacks@Base @SVER@
+ PyUnstable_Object_EnableDeferredRefcount@Base @SVER@
  PyUnstable_Object_GC_NewWithExtraData@Base @SVER@
  PyUnstable_PerfMapState_Fini@Base @SVER@
  PyUnstable_PerfMapState_Init@Base @SVER@
  PyUnstable_PerfTrampoline_CompileCode@Base @SVER@
  PyUnstable_PerfTrampoline_SetPersistAfterFork@Base @SVER@
+ PyUnstable_TryIncRef@Base @SVER@
  PyUnstable_Type_AssignVersionTag@Base @SVER@
  PyUnstable_WritePerfMapEntry@Base @SVER@
  PyVectorcall_Call@Base @SVER@
@@ -1128,6 +1190,7 @@
  PyVectorcall_NARGS@Base @SVER@
  PyWeakref_GetObject@Base @SVER@
  PyWeakref_GetRef@Base @SVER@
+ PyWeakref_IsDead@Base @SVER@
  PyWeakref_NewProxy@Base @SVER@
  PyWeakref_NewRef@Base @SVER@
  PyWideStringList_Append@Base @SVER@
@@ -1180,6 +1243,7 @@
  Py_GetRecursionLimit@Base @SVER@
  Py_GetVersion@Base @SVER@
  Py_HasFileSystemDefaultEncoding@Base @SVER@
+ Py_HashBuffer@Base @SVER@
  Py_HashPointer@Base @SVER@
  Py_HashRandomizationFlag@Base @SVER@
  Py_IgnoreEnvironmentFlag@Base @SVER@
@@ -1187,6 +1251,7 @@
  Py_Initialize@Base @SVER@
  Py_InitializeEx@Base @SVER@
  Py_InitializeFromConfig@Base @SVER@
+ Py_InitializeFromInitConfig@Base @SVER@
  Py_InspectFlag@Base @SVER@
  Py_InteractiveFlag@Base @SVER@
  Py_Is@Base @SVER@
@@ -1205,10 +1270,13 @@
  Py_NoSiteFlag@Base @SVER@
  Py_NoUserSiteDirectory@Base @SVER@
  Py_OptimizeFlag@Base @SVER@
+ Py_PACK_FULL_VERSION@Base @SVER@
+ Py_PACK_VERSION@Base @SVER@
  Py_PreInitialize@Base @SVER@
  Py_PreInitializeFromArgs@Base @SVER@
  Py_PreInitializeFromBytesArgs@Base @SVER@
  Py_QuietFlag@Base @SVER@
+ Py_REFCNT@Base @SVER@
  Py_ReprEnter@Base @SVER@
  Py_ReprLeave@Base @SVER@
  Py_RunMain@Base @SVER@
@@ -1216,6 +1284,7 @@
  Py_SetProgramName@Base @SVER@
  Py_SetPythonHome@Base @SVER@
  Py_SetRecursionLimit@Base @SVER@
+ Py_TYPE@Base @SVER@
  Py_UTF8Mode@Base @SVER@
  Py_UnbufferedStdioFlag@Base @SVER@
  Py_UniversalNewlineFgets@Base @SVER@
@@ -1223,6 +1292,8 @@
  Py_VerboseFlag@Base @SVER@
  Py_Version@Base @SVER@
  Py_XNewRef@Base @SVER@
+ Py_fclose@Base @SVER@
+ Py_fopen@Base @SVER@
  Py_hexdigits@Base @SVER@
  _PyAST_Compile@Base @SVER@
  _PyArena_AddPyObject@Base @SVER@
@@ -1240,7 +1311,7 @@
  _PyArg_ParseTuple_SizeT@Base @SVER@
  _PyArg_Parse_SizeT@Base @SVER@
  _PyArg_UnpackKeywords@Base @SVER@
- _PyArg_UnpackKeywordsWithVararg@Base @SVER@
+#MISSING: @SVER@# _PyArg_UnpackKeywordsWithVararg@Base @SVER@
  _PyArg_VaParseTupleAndKeywords_SizeT@Base @SVER@
  _PyArg_VaParse_SizeT@Base @SVER@
  _PyAsyncGenASend_Type@Base @SVER@
@@ -1256,7 +1327,7 @@
  _PyBytesWriter_WriteBytes@Base @SVER@
  _PyBytes_DecodeEscape@Base @SVER@
  _PyBytes_Find@Base @SVER@
- _PyBytes_Join@Base @SVER@
+#MISSING: @SVER@# _PyBytes_Join@Base @SVER@
  _PyBytes_Repeat@Base @SVER@
  _PyBytes_Resize@Base @SVER@
  _PyBytes_ReverseFind@Base @SVER@
@@ -1268,14 +1339,14 @@
  _PyCompile_CodeGen@Base @SVER@
  _PyCompile_GetBinaryIntrinsicName@Base @SVER@
  _PyCompile_GetUnaryIntrinsicName@Base @SVER@
- _PyCompile_OpcodeHasArg@Base @SVER@
- _PyCompile_OpcodeHasConst@Base @SVER@
- _PyCompile_OpcodeHasExc@Base @SVER@
- _PyCompile_OpcodeHasFree@Base @SVER@
- _PyCompile_OpcodeHasJump@Base @SVER@
- _PyCompile_OpcodeHasLocal@Base @SVER@
- _PyCompile_OpcodeHasName@Base @SVER@
- _PyCompile_OpcodeIsValid@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasArg@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasConst@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasExc@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasFree@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasJump@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasLocal@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeHasName@Base @SVER@
+#MISSING: @SVER@# _PyCompile_OpcodeIsValid@Base @SVER@
  _PyCompile_OptimizeCfg@Base @SVER@
  _PyConfig_AsDict@Base @SVER@
  _PyConfig_FromDict@Base @SVER@
@@ -1286,17 +1357,17 @@
  _PyCriticalSection_BeginSlow@Base @SVER@
  _PyCriticalSection_Resume@Base @SVER@
  _PyCriticalSection_SuspendAll@Base @SVER@
- _PyCrossInterpreterData_Clear@Base @SVER@
- _PyCrossInterpreterData_Free@Base @SVER@
- _PyCrossInterpreterData_Init@Base @SVER@
- _PyCrossInterpreterData_InitWithSize@Base @SVER@
- _PyCrossInterpreterData_Lookup@Base @SVER@
- _PyCrossInterpreterData_New@Base @SVER@
- _PyCrossInterpreterData_NewObject@Base @SVER@
- _PyCrossInterpreterData_RegisterClass@Base @SVER@
- _PyCrossInterpreterData_Release@Base @SVER@
- _PyCrossInterpreterData_ReleaseAndRawFree@Base @SVER@
- _PyCrossInterpreterData_UnregisterClass@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_Clear@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_Free@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_Init@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_InitWithSize@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_Lookup@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_New@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_NewObject@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_RegisterClass@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_Release@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_ReleaseAndRawFree@Base @SVER@
+#MISSING: @SVER@# _PyCrossInterpreterData_UnregisterClass@Base @SVER@
  _PyDeadline_Get@Base @SVER@
  _PyDeadline_Init@Base @SVER@
  _PyDict_DelItemIf@Base @SVER@
@@ -1306,9 +1377,11 @@
  _PyDict_GetItemStringWithError@Base @SVER@
  _PyDict_GetItem_KnownHash@Base @SVER@
  _PyDict_LoadGlobal@Base @SVER@
+ _PyDict_LoadGlobalStackRef@Base @SVER@
  _PyDict_MergeEx@Base @SVER@
  _PyDict_NewPresized@Base @SVER@
  _PyDict_Pop@Base @SVER@
+ _PyDict_SendEvent@Base @SVER@
  _PyDict_SetItem_KnownHash@Base @SVER@
  _PyDict_SetItem_KnownHash_LockHeld@Base @SVER@
  _PyDict_SetItem_Take2@Base @SVER@
@@ -1319,8 +1392,10 @@
  _PyErr_ExceptionMatches@Base @SVER@
  _PyErr_Format@Base @SVER@
  _PyErr_FormatFromCause@Base @SVER@
+ _PyErr_FormatNote@Base @SVER@
  _PyErr_ProgramDecodedTextObject@Base @SVER@
  _PyErr_SetFromPyStatus@Base @SVER@
+ _PyErr_SetInterpreterAlreadyRunning@Base @SVER@
  _PyErr_SetKeyError@Base @SVER@
  _PyErr_SetLocaleString@Base @SVER@
  _PyErr_SetString@Base @SVER@
@@ -1337,7 +1412,13 @@
  _PyEval_FormatExcUnbound@Base @SVER@
  _PyEval_FormatKwargsError@Base @SVER@
  _PyEval_FrameClearAndPop@Base @SVER@
+ _PyEval_GetANext@Base @SVER@
+ _PyEval_GetAwaitable@Base @SVER@
  _PyEval_GetBuiltin@Base @SVER@
+ _PyEval_ImportFrom@Base @SVER@
+ _PyEval_ImportName@Base @SVER@
+ _PyEval_LoadGlobalStackRef@Base @SVER@
+ _PyEval_LoadName@Base @SVER@
  _PyEval_MakePendingCalls@Base @SVER@
  _PyEval_MatchClass@Base @SVER@
  _PyEval_MatchKeys@Base @SVER@
@@ -1345,7 +1426,10 @@
  _PyEval_SetProfile@Base @SVER@
  _PyEval_SliceIndex@Base @SVER@
  _PyEval_SliceIndexNotNone@Base @SVER@
- _PyEval_UnpackIterable@Base @SVER@
+ _PyEval_StartTheWorld@Base @SVER@
+ _PyEval_StopTheWorld@Base @SVER@
+#MISSING: @SVER@# _PyEval_UnpackIterable@Base @SVER@
+ _PyEval_UnpackIterableStackRef@Base @SVER@
  _PyEvent_IsSet@Base @SVER@
  _PyEvent_Notify@Base @SVER@
  _PyExc_IncompleteInputError@Base @SVER@
@@ -1359,45 +1443,49 @@
  _PyImport_FrozenBootstrap@Base @SVER@
  _PyImport_FrozenStdlib@Base @SVER@
  _PyImport_FrozenTest@Base @SVER@
- _PyImport_GetModuleAttr@Base @SVER@
- _PyImport_GetModuleAttrString@Base @SVER@
+#MISSING: @SVER@# _PyImport_GetModuleAttr@Base @SVER@
+#MISSING: @SVER@# _PyImport_GetModuleAttrString@Base @SVER@
  _PyImport_SetModule@Base @SVER@
  _PyInstructionSequence_New@Base @SVER@
  _PyInterpreterConfig_AsDict@Base @SVER@
  _PyInterpreterConfig_InitFromDict@Base @SVER@
  _PyInterpreterConfig_InitFromState@Base @SVER@
  _PyInterpreterConfig_UpdateFromDict@Base @SVER@
- _PyInterpreterState_FailIfRunningMain@Base @SVER@
- _PyInterpreterState_GetConfigCopy@Base @SVER@
+#MISSING: @SVER@# _PyInterpreterState_FailIfRunningMain@Base @SVER@
+#MISSING: @SVER@# _PyInterpreterState_GetConfigCopy@Base @SVER@
  _PyInterpreterState_GetEvalFrameFunc@Base @SVER@
  _PyInterpreterState_GetIDObject@Base @SVER@
  _PyInterpreterState_GetWhence@Base @SVER@
  _PyInterpreterState_IDDecref@Base @SVER@
  _PyInterpreterState_IDIncref@Base @SVER@
- _PyInterpreterState_IDInitref@Base @SVER@
+#MISSING: @SVER@# _PyInterpreterState_IDInitref@Base @SVER@
  _PyInterpreterState_IsReady@Base @SVER@
  _PyInterpreterState_IsRunningMain@Base @SVER@
  _PyInterpreterState_LookUpID@Base @SVER@
  _PyInterpreterState_LookUpIDObject@Base @SVER@
+ _PyInterpreterState_Main@Base @SVER@
  _PyInterpreterState_New@Base @SVER@
  _PyInterpreterState_ObjectToID@Base @SVER@
  _PyInterpreterState_RequireIDRef@Base @SVER@
  _PyInterpreterState_RequiresIDRef@Base @SVER@
- _PyInterpreterState_SetConfig@Base @SVER@
+#MISSING: @SVER@# _PyInterpreterState_SetConfig@Base @SVER@
  _PyInterpreterState_SetEvalFrameFunc@Base @SVER@
  _PyInterpreterState_SetNotRunningMain@Base @SVER@
  _PyInterpreterState_SetRunningMain@Base @SVER@
  _PyIntrinsics_BinaryFunctions@Base @SVER@
  _PyIntrinsics_UnaryFunctions@Base @SVER@
  _PyList_AppendTakeRefListResize@Base @SVER@
+ _PyList_AsTupleAndClear@Base @SVER@
  _PyList_Extend@Base @SVER@
- _PyList_FromArraySteal@Base @SVER@
+#MISSING: @SVER@# _PyList_FromArraySteal@Base @SVER@
+ _PyList_FromStackRefStealOnSuccess@Base @SVER@
  _PyLong_Add@Base @SVER@
  _PyLong_AsByteArray@Base @SVER@
  _PyLong_AsTime_t@Base @SVER@
  _PyLong_Copy@Base @SVER@
  _PyLong_DigitValue@Base @SVER@
  _PyLong_DivmodNear@Base @SVER@
+ _PyLong_ExactDealloc@Base @SVER@
  _PyLong_FileDescriptor_Converter@Base @SVER@
  _PyLong_Format@Base @SVER@
  _PyLong_Frexp@Base @SVER@
@@ -1421,6 +1509,8 @@
  _PyMem_GetCurrentAllocatorName@Base @SVER@
  _PyMem_Strdup@Base @SVER@
  _PyMonitoring_FireBranchEvent@Base @SVER@
+ _PyMonitoring_FireBranchLeftEvent@Base @SVER@
+ _PyMonitoring_FireBranchRightEvent@Base @SVER@
  _PyMonitoring_FireCRaiseEvent@Base @SVER@
  _PyMonitoring_FireCReturnEvent@Base @SVER@
  _PyMonitoring_FireCallEvent@Base @SVER@
@@ -1436,6 +1526,7 @@
  _PyMonitoring_FireRaiseEvent@Base @SVER@
  _PyMonitoring_FireReraiseEvent@Base @SVER@
  _PyMonitoring_FireStopIterationEvent@Base @SVER@
+ _PyMutex_LockTimed@Base @SVER@
  _PyNamespace_New@Base @SVER@
  _PyNone_Type@Base @SVER@
  _PyNotImplemented_Type@Base @SVER@
@@ -1443,12 +1534,15 @@
  _PyOS_IsMainThread@Base @SVER@
  _PyOS_ReadlineTState@Base @SVER@
  _PyOS_URandomNonblock@Base @SVER@
+ _PyObjectArray_Free@Base @SVER@
+ _PyObjectArray_FromStackRefArray@Base @SVER@
  _PyObject_AssertFailed@Base @SVER@
  _PyObject_CallFunction_SizeT@Base @SVER@
  _PyObject_CallMethod@Base @SVER@
  _PyObject_CallMethodId@Base @SVER@
  _PyObject_CallMethod_SizeT@Base @SVER@
- _PyObject_CheckCrossInterpreterData@Base @SVER@
+#MISSING: @SVER@# _PyObject_CheckCrossInterpreterData@Base @SVER@
+ _PyObject_CheckXIData@Base @SVER@
  _PyObject_DebugMallocStats@Base @SVER@
  _PyObject_Dump@Base @SVER@
  _PyObject_FunctionStr@Base @SVER@
@@ -1458,13 +1552,17 @@
  _PyObject_GenericGetAttrWithDict@Base @SVER@
  _PyObject_GenericSetAttrWithDict@Base @SVER@
  _PyObject_GetAttrId@Base @SVER@
- _PyObject_GetCrossInterpreterData@Base @SVER@
+#MISSING: @SVER@# _PyObject_GetCrossInterpreterData@Base @SVER@
  _PyObject_GetDictPtr@Base @SVER@
  _PyObject_GetMethod@Base @SVER@
  _PyObject_GetState@Base @SVER@
+ _PyObject_GetXIData@Base @SVER@
  _PyObject_IsFreed@Base @SVER@
  _PyObject_LookupSpecial@Base @SVER@
+ _PyObject_LookupSpecialMethod@Base @SVER@
  _PyObject_MakeTpCall@Base @SVER@
+ _PyObject_MaybeCallSpecialNoArgs@Base @SVER@
+ _PyObject_MaybeCallSpecialOneArg@Base @SVER@
  _PyObject_New@Base @SVER@
  _PyObject_NewVar@Base @SVER@
  _PyObject_SetManagedDict@Base @SVER@
@@ -1494,6 +1592,7 @@
  _PySeqLock_EndRead@Base @SVER@
  _PySeqLock_LockWrite@Base @SVER@
  _PySeqLock_UnlockWrite@Base @SVER@
+ _PySet_AddTakeRef@Base @SVER@
  _PySet_Contains@Base @SVER@
  _PySet_Dummy@Base @SVER@
  _PySet_NextEntry@Base @SVER@
@@ -1503,10 +1602,15 @@
  _PySlice_GetLongIndices@Base @SVER@
  _PyStack_AsDict@Base @SVER@
  _PyState_AddModule@Base @SVER@
+ _PyStaticType_GetBuiltins@Base @SVER@
  _PyStaticType_InitForExtension@Base @SVER@
  _PyStructSequence_NewType@Base @SVER@
  _PySuper_Lookup@Base @SVER@
- _PySys_GetAttr@Base @SVER@
+#MISSING: @SVER@# _PySys_GetAttr@Base @SVER@
+ _PySys_GetOptionalAttr@Base @SVER@
+ _PySys_GetOptionalAttrString@Base @SVER@
+ _PySys_GetRequiredAttr@Base @SVER@
+ _PySys_GetRequiredAttrString@Base @SVER@
  _PySys_GetSizeOf@Base @SVER@
  _PyThreadState_GetCurrent@Base @SVER@
  _PyThreadState_GetDict@Base @SVER@
@@ -1541,13 +1645,18 @@
  _PyTraceback_Add@Base @SVER@
  _PyTrash_thread_deposit_object@Base @SVER@
  _PyTrash_thread_destroy_chain@Base @SVER@
+ _PyTuple_FromArray@Base @SVER@
  _PyTuple_FromArraySteal@Base @SVER@
+ _PyTuple_FromStackRefStealOnSuccess@Base @SVER@
  _PyTuple_Resize@Base @SVER@
  _PyType_GetDict@Base @SVER@
- _PyType_GetModuleByDef2@Base @SVER@
+#MISSING: @SVER@# _PyType_GetModuleByDef2@Base @SVER@
+ _PyType_GetSlotWrapperNames@Base @SVER@
  _PyType_Lookup@Base @SVER@
  _PyType_LookupRef@Base @SVER@
  _PyType_Name@Base @SVER@
+ _PyType_NewManagedObject@Base @SVER@
+ _PyType_SetVersion@Base @SVER@
  _PyUnicodeWriter_Dealloc@Base @SVER@
  _PyUnicodeWriter_Finish@Base @SVER@
  _PyUnicodeWriter_Init@Base @SVER@
@@ -1598,6 +1707,18 @@
  _PyWeakref_IsDead@Base @SVER@
  _PyWeakref_ProxyType@Base @SVER@
  _PyWeakref_RefType@Base @SVER@
+ _PyXIData_Clear@Base @SVER@
+ _PyXIData_Free@Base @SVER@
+ _PyXIData_GetLookupContext@Base @SVER@
+ _PyXIData_Init@Base @SVER@
+ _PyXIData_InitWithSize@Base @SVER@
+ _PyXIData_Lookup@Base @SVER@
+ _PyXIData_New@Base @SVER@
+ _PyXIData_NewObject@Base @SVER@
+ _PyXIData_RegisterClass@Base @SVER@
+ _PyXIData_Release@Base @SVER@
+ _PyXIData_ReleaseAndRawFree@Base @SVER@
+ _PyXIData_UnregisterClass@Base @SVER@
  _PyXI_ApplyCapturedException@Base @SVER@
  _PyXI_ApplyError@Base @SVER@
  _PyXI_ApplyNamespace@Base @SVER@
@@ -1617,6 +1738,7 @@
  _Py_BuildValue_SizeT@Base @SVER@
  _Py_CheckFunctionResult@Base @SVER@
  _Py_CheckRecursiveCall@Base @SVER@
+ _Py_Check_ArgsIterable@Base @SVER@
  _Py_Dealloc@Base @SVER@
  _Py_DecRef@Base @SVER@
  _Py_DecodeLocaleEx@Base @SVER@
@@ -1626,17 +1748,21 @@
  _Py_FalseStruct@Base @SVER@
  _Py_FatalErrorFunc@Base @SVER@
  _Py_FatalRefcountErrorFunc@Base @SVER@
+ _Py_ForgetReference@Base @SVER@
+ _Py_FunctionAttributeOffsets@Base @SVER@
  _Py_GetConfig@Base @SVER@
  _Py_GetConfigsAsDict@Base @SVER@
  _Py_GetErrorHandler@Base @SVER@
  _Py_Get_Getpath_CodeObject@Base @SVER@
  _Py_Gid_Converter@Base @SVER@
  _Py_HandlePending@Base @SVER@
- _Py_HashBytes@Base @SVER@
+#MISSING: @SVER@# _Py_HashBytes@Base @SVER@
  _Py_HashDouble@Base @SVER@
  _Py_HashSecret@Base @SVER@
  _Py_IncRef@Base @SVER@
- _Py_InitializeMain@Base @SVER@
+ _Py_InitCleanup@Base @SVER@
+#MISSING: @SVER@# _Py_InitializeMain@Base @SVER@
+ _Py_InitializeRecursionLimits@Base @SVER@
  _Py_IsInterpreterFinalizing@Base @SVER@
  _Py_IsValidFD@Base @SVER@
  _Py_MakeCoro@Base @SVER@
@@ -1644,10 +1770,14 @@
  _Py_NewReferenceNoTotal@Base @SVER@
  _Py_NoneStruct@Base @SVER@
  _Py_NotImplementedStruct@Base @SVER@
+ _Py_ReachedRecursionLimitWithMargin@Base @SVER@
  _Py_RestoreSignals@Base @SVER@
  _Py_ResurrectReference@Base @SVER@
+ _Py_SetImmortal@Base @SVER@
+ _Py_SetImmortalUntracked@Base @SVER@
  _Py_SetLocaleFromEnv@Base @SVER@
  _Py_SetRefcnt@Base @SVER@
+ _Py_SpecialMethods@Base @SVER@
  _Py_SwappedOp@Base @SVER@
  _Py_TrueStruct@Base @SVER@
  _Py_UTF8_Edit_Cost@Base @SVER@
@@ -1664,11 +1794,15 @@
  _Py_c_sum@Base @SVER@
  _Py_closerange@Base @SVER@
  _Py_convert_optional_to_ssize_t@Base @SVER@
+ _Py_cr_diff@Base @SVER@
+ _Py_cr_prod@Base @SVER@
+ _Py_cr_quot@Base @SVER@
+ _Py_cr_sum@Base @SVER@
  _Py_ctype_table@Base @SVER@
  _Py_ctype_tolower@Base @SVER@
  _Py_ctype_toupper@Base @SVER@
  _Py_dup@Base @SVER@
- _Py_fopen_obj@Base @SVER@
+#MISSING: @SVER@# _Py_fopen_obj@Base @SVER@
  _Py_fstat@Base @SVER@
  _Py_fstat_noraise@Base @SVER@
  _Py_hashtable_clear@Base @SVER@
@@ -1686,6 +1820,8 @@
  _Py_normpath@Base @SVER@
  _Py_open@Base @SVER@
  _Py_open_noraise@Base @SVER@
+ _Py_rc_diff@Base @SVER@
+ _Py_rc_quot@Base @SVER@
  _Py_set_inheritable@Base @SVER@
  _Py_set_inheritable_async_safe@Base @SVER@
  _Py_stat@Base @SVER@
