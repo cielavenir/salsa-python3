@@ -78,6 +78,7 @@ are:
   cmath			extension
   codecs		module
   collections		package
+  compression		package
   compileall		module
   contextlib		module
   copy			module
