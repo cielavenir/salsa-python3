@@ -63,6 +63,7 @@ are:
   _weakref		builtin
   _weakrefset		module
   _warnings		builtin
+  _zstd		extension
   configparser		module
   abc			module
   annotationlib		module
