@@ -6,8 +6,8 @@ Forwarded: not-needed
 
 --- a/Lib/argparse.py
 +++ b/Lib/argparse.py
-@@ -180,9 +180,12 @@ class HelpFormatter(object):
- 
+@@ -183,9 +183,12 @@
+     ):
          # default setting for width
          if width is None:
 -            import shutil
@@ -20,5 +20,5 @@ Forwarded: not-needed
 +            except ImportError:
 +                width = 70
  
-         self._prog = prog
-         self._indent_increment = indent_increment
+         from _colorize import can_colorize, decolor, get_theme
+ 

@@ -3,7 +3,7 @@ Description: _pyrepl (and its dependencies) are not shipped in -minimal
 Forwarded: not-needed
 --- a/Modules/main.c
 +++ b/Modules/main.c
-@@ -551,7 +551,8 @@ pymain_run_stdin(PyConfig *config)
+@@ -557,7 +557,8 @@
      }
  
      if (!isatty(fileno(stdin))

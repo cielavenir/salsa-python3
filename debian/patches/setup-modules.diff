@@ -7,7 +7,7 @@ Forwarded: not-needed
 
 --- a/Modules/Setup
 +++ b/Modules/Setup
-@@ -109,6 +109,7 @@ TESTPATH=
+@@ -109,6 +109,7 @@
  COREPYTHONPATH=$(DESTPATH)$(SITEPATH)$(TESTPATH)
  PYTHONPATH=$(COREPYTHONPATH)
  
@@ -15,7 +15,7 @@ Forwarded: not-needed
  
  # ---
  # Built-in modules required to get a functioning interpreter are listed in
-@@ -162,8 +163,8 @@ PYTHONPATH=$(COREPYTHONPATH)
+@@ -161,8 +162,8 @@
  #_sysconfig _sysconfig.c
  
  # XML
@@ -25,8 +25,8 @@ Forwarded: not-needed
 +#pyexpat pyexpat.c -lexpat
  
  # hashing builtins
- #_blake2 blake2module.c -I$(srcdir)/Modules/_hacl/include Modules/_hacl/libHacl_Hash_Blake2.a -D_BSD_SOURCE -D_DEFAULT_SOURCE
-@@ -209,15 +210,8 @@ PYTHONPATH=$(COREPYTHONPATH)
+ #_blake2 blake2module.c
+@@ -209,15 +210,8 @@
  #readline readline.c -lreadline -ltermcap
  
  # OpenSSL bindings
