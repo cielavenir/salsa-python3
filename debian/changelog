@@ -6,6 +6,7 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
     releases (PEP-761), add a debian/rules target to perform sigstore
     verification.
   * Refresh patches.
+  * Replace man-page-fixes.diff with the remaining outstanding upstream PR.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
 
