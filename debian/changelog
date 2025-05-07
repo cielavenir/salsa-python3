@@ -7,6 +7,8 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
     verification.
   * Refresh patches.
   * Replace man-page-fixes.diff with the remaining outstanding upstream PR.
+  * Drop patches no-wheel-whl.diff and shutil-which.patch, superseded
+    upstream.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
 
