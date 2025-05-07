@@ -2,6 +2,9 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
 
   * Python 3.14.0 beta 1.
   * Bump watch file for python 3.14.
+  * Drop PGP verification from watch file, upstream no longer PGP-signs
+    releases (PEP-761), add a debian/rules target to perform sigstore
+    verification.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
 

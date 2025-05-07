@@ -1587,6 +1587,16 @@ binary: binary-indep binary-arch
 .NOTPARALLEL:
 .PHONY: control-file configure build clean binary-indep binary-arch binary install
 
+TAR_DIR := ./
+verify-signature: $(TAR_DIR)python$(VER)_$(SVER).orig.tar.xz.sigstore $(TAR_DIR)python$(VER)_$(SVER).orig.tar.xz
+	sigstore verify identity \
+		--cert-identity hugo@python.org \
+		--cert-oidc-issuer https://github.com/login/oauth \
+		--bundle $(TAR_DIR)python$(VER)_$(SVER).orig.tar.xz.sigstore \
+		$(TAR_DIR)python$(VER)_$(SVER).orig.tar.xz
+.PHONY: verify-signature
+
+
 # Local Variables:
 # mode: makefile
 # end:
