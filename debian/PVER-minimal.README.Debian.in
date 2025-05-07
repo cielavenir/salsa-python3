@@ -38,6 +38,7 @@ are:
   _pickle		extension
   _posixsubprocess	extension
   _py_abc		module
+  _py_warnings		module
   _random		extension
   _sha1			extension
   _sha2			extension
