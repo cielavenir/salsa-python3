@@ -15,6 +15,7 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
   * Patch: Degrade traceback module gracefully without codeop in
     python3.14-minimal.
   * Add the new _py_warnings to python3.14-minimal.
+  * Add the new _contextvars to python3.14-minimal.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
 

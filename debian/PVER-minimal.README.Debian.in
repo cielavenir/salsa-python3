@@ -20,6 +20,7 @@ are:
   _collections_abc	module
   _colorize		module
   _compat_pickle	module
+  _contextvars		builtin
   _csv			extension
   _datetime		extension
   _elementtree		extension
