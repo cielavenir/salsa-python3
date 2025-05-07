@@ -1,5 +1,6 @@
-python3.14 (3.14.0~a7-2) UNRELEASED; urgency=medium
+python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
 
+  * Python 3.14.0 beta 1.
   * Bump watch file for python 3.14.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
