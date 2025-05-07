@@ -12,6 +12,8 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
   * Build-Depend on libzstd-dev.
   * Add the new compression library to python3.14-minimal.
   * Add the new _zstd to python3.14-minimal.
+  * Patch: Degrade traceback module gracefully without codeop in
+    python3.14-minimal.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
 
