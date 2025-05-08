@@ -10,12 +10,10 @@ python3.14 (3.14.0~b1-1) UNRELEASED; urgency=medium
   * Drop patches no-wheel-whl.diff and shutil-which.patch, superseded
     upstream.
   * Build-Depend on libzstd-dev.
-  * Add the new compression library to python3.14-minimal.
-  * Add the new _zstd to python3.14-minimal.
+  * Add to python3.14-minimal: compression, _contextvars, _py_warnings, and
+    _zstd.
   * Patch: Degrade traceback module gracefully without codeop in
     python3.14-minimal.
-  * Add the new _py_warnings to python3.14-minimal.
-  * Add the new _contextvars to python3.14-minimal.
   * Update symbols.
 
  -- Stefano Rivera <stefanor@debian.org>  Sun, 04 May 2025 12:53:07 -0400
