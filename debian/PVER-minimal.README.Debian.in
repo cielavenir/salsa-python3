@@ -146,7 +146,7 @@ are:
   sre_parse		module
   ssl			module
   stat			module
-  string		module
+  string		package
   struct		module
   subprocess		module
   sys			builtin
