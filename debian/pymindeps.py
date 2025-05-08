@@ -133,7 +133,7 @@ excluded_imports = {
     'sysconfig': set(('pprint','_osx_support', '_aix_support')),
     'tempfile': set(('_dummy_thread', 'shutil')),
     'tokenize': set(('_tokenize',)),
-    'traceback': set(('_suggestions',)),
+    'traceback': set(('_suggestions', 'codeop')),
     'functools': set(('typing',)),
     'zipfile': set(('bz2','lzma')),
     'random': set(('statistics',)),
