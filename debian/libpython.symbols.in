@@ -33,7 +33,7 @@
  PyBytes_AsStringAndSize@Base @SVER@
  PyBytes_Concat@Base @SVER@
  PyBytes_ConcatAndDel@Base @SVER@
- PyBytes_DecodeEscape@Base @SVER@
+ PyBytes_DecodeEscape2@Base @SVER@
  PyBytes_FromFormat@Base @SVER@
  PyBytes_FromFormatV@Base @SVER@
  PyBytes_FromObject@Base @SVER@
@@ -1337,12 +1337,18 @@
  _PyBytes_ReverseFind@Base @SVER@
  _PyCapsule_SetTraverse@Base @SVER@
  _PyCode_CheckLineNumber@Base @SVER@
+ _PyCode_CheckNoExternalState@Base @SVER@
+ _PyCode_CheckNoInternalState@Base @SVER@
+ _PyCode_CheckPureFunction@Base @SVER@
  _PyCode_ConstantKey@Base @SVER@
  _PyCode_FromXIData@Base @SVER@
+ _PyCode_GetPureScriptXIData@Base @SVER@
+ _PyCode_GetScriptXIData@Base @SVER@
  _PyCode_GetVarCounts@Base @SVER@
  _PyCode_GetXIData@Base @SVER@
  _PyCode_ReturnsOnlyNone@Base @SVER@
  _PyCode_SetUnboundVarCounts@Base @SVER@
+ _PyCode_VerifyStateless@Base @SVER@
  _PyCompile_Assemble@Base @SVER@
  _PyCompile_CleanDoc@Base @SVER@
  _PyCompile_CodeGen@Base @SVER@
@@ -1384,11 +1390,13 @@
  _PyErr_FormatFromCause@Base @SVER@
  _PyErr_FormatNote@Base @SVER@
  _PyErr_FormatV@Base @SVER@
+ _PyErr_GetRaisedException@Base @SVER@
  _PyErr_ProgramDecodedTextObject@Base @SVER@
  _PyErr_SetFromPyStatus@Base @SVER@
  _PyErr_SetInterpreterAlreadyRunning@Base @SVER@
  _PyErr_SetKeyError@Base @SVER@
  _PyErr_SetLocaleString@Base @SVER@
+ _PyErr_SetRaisedException@Base @SVER@
  _PyErr_SetString@Base @SVER@
  _PyEvalFramePushAndInit@Base @SVER@
  _PyEval_AddPendingCall@Base @SVER@
@@ -1426,7 +1434,10 @@
  _PyExc_IncompleteInputError@Base @SVER@
  _PyFloat_ExactDealloc@Base @SVER@
  _PyFrame_IsEntryFrame@Base @SVER@
+ _PyFunction_FromXIData@Base @SVER@
+ _PyFunction_GetXIData@Base @SVER@
  _PyFunction_SetVersion@Base @SVER@
+ _PyFunction_VerifyStateless@Base @SVER@
  _PyGen_FetchStopIterationValue@Base @SVER@
  _PyGen_SetStopIterationValue@Base @SVER@
  _PyGen_yf@Base @SVER@
@@ -1488,6 +1499,10 @@
  _PyLong_Sign@Base @SVER@
  _PyLong_Size_t_Converter@Base @SVER@
  _PyLong_Subtract@Base @SVER@
+ _PyLong_UInt16_Converter@Base @SVER@
+ _PyLong_UInt32_Converter@Base @SVER@
+ _PyLong_UInt64_Converter@Base @SVER@
+ _PyLong_UInt8_Converter@Base @SVER@
  _PyLong_UnsignedInt_Converter@Base @SVER@
  _PyLong_UnsignedLongLong_Converter@Base @SVER@
  _PyLong_UnsignedLong_Converter@Base @SVER@
@@ -1543,6 +1558,7 @@
  _PyObject_GetMethod@Base @SVER@
  _PyObject_GetState@Base @SVER@
  _PyObject_GetXIData@Base @SVER@
+ _PyObject_GetXIDataNoFallback@Base @SVER@
  _PyObject_IsFreed@Base @SVER@
  _PyObject_LookupSpecial@Base @SVER@
  _PyObject_LookupSpecialMethod@Base @SVER@
@@ -1658,7 +1674,7 @@
  _PyUnicode_AsUTF8String@Base @SVER@
  _PyUnicode_CheckConsistency@Base @SVER@
  _PyUnicode_Copy@Base @SVER@
- _PyUnicode_DecodeUnicodeEscapeInternal@Base @SVER@
+ _PyUnicode_DecodeUnicodeEscapeInternal2@Base @SVER@
  _PyUnicode_EncodeUTF16@Base @SVER@
  _PyUnicode_EncodeUTF32@Base @SVER@
  _PyUnicode_Equal@Base @SVER@
@@ -1710,19 +1726,18 @@
  _PyXIData_UnregisterClass@Base @SVER@
  _PyXI_ApplyCapturedException@Base @SVER@
  _PyXI_ApplyError@Base @SVER@
- _PyXI_ApplyNamespace@Base @SVER@
  _PyXI_ClearExcInfo@Base @SVER@
  _PyXI_EndInterpreter@Base @SVER@
  _PyXI_Enter@Base @SVER@
  _PyXI_ExcInfoAsObject@Base @SVER@
  _PyXI_Exit@Base @SVER@
- _PyXI_FillNamespaceFromDict@Base @SVER@
  _PyXI_FormatExcInfo@Base @SVER@
- _PyXI_FreeNamespace@Base @SVER@
+ _PyXI_FreeSession@Base @SVER@
+ _PyXI_GetMainNamespace@Base @SVER@
  _PyXI_HasCapturedException@Base @SVER@
  _PyXI_InitExcInfo@Base @SVER@
- _PyXI_NamespaceFromNames@Base @SVER@
  _PyXI_NewInterpreter@Base @SVER@
+ _PyXI_NewSession@Base @SVER@
  _Py_BreakPoint@Base @SVER@
  _Py_BuildValue_SizeT@Base @SVER@
  _Py_CheckFunctionResult@Base @SVER@

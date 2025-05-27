@@ -5,6 +5,7 @@ python3.14 (3.14.0~b2-1) UNRELEASED; urgency=medium
   * Replace m68k-alignment-fix.diff with a patch that reserves 2 bits for
     flags. (Closes: #1105110)
   * Refresh patches.
+  * Update symbols.
 
  -- Stefano Rivera <stefanor@debian.org>  Mon, 12 May 2025 08:53:02 -0400
 
