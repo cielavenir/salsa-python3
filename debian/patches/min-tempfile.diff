@@ -8,7 +8,7 @@ Forwarded: not-needed
 
 --- a/Lib/tempfile.py
 +++ b/Lib/tempfile.py
-@@ -40,7 +40,198 @@ import functools as _functools
+@@ -40,7 +40,198 @@
  import warnings as _warnings
  import io as _io
  import os as _os
@@ -208,7 +208,7 @@ Forwarded: not-needed
  import errno as _errno
  from random import Random as _Random
  import sys as _sys
-@@ -951,7 +1142,7 @@ class TemporaryDirectory:
+@@ -952,7 +1143,7 @@
                  if not ignore_errors:
                      raise
  

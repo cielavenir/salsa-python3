@@ -3,7 +3,7 @@ Description: _pyrepl (and its dependencies) are not shipped in -minimal
 Forwarded: not-needed
 --- a/Modules/main.c
 +++ b/Modules/main.c
-@@ -557,7 +557,8 @@
+@@ -565,7 +565,8 @@
      }
  
      if (!isatty(fileno(stdin))

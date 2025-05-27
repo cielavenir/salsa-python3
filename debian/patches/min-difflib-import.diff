@@ -1,6 +1,6 @@
 --- a/Lib/argparse.py
 +++ b/Lib/argparse.py
-@@ -2695,8 +2695,12 @@
+@@ -2693,8 +2693,12 @@
  
              if self.suggest_on_error and isinstance(value, str):
                  if all(isinstance(choice, str) for choice in action.choices):

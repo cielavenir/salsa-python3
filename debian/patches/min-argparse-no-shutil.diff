@@ -6,7 +6,7 @@ Forwarded: not-needed
 
 --- a/Lib/argparse.py
 +++ b/Lib/argparse.py
-@@ -183,9 +183,12 @@
+@@ -182,9 +182,12 @@
      ):
          # default setting for width
          if width is None:
@@ -20,5 +20,5 @@ Forwarded: not-needed
 +            except ImportError:
 +                width = 70
  
-         from _colorize import can_colorize, decolor, get_theme
- 
+         self._set_color(color)
+         self._prog = prog
