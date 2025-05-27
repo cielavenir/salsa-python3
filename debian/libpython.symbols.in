@@ -33,7 +33,7 @@
  PyBytes_AsStringAndSize@Base @SVER@
  PyBytes_Concat@Base @SVER@
  PyBytes_ConcatAndDel@Base @SVER@
- PyBytes_DecodeEscape2@Base @SVER@
+ PyBytes_DecodeEscape@Base @SVER@
  PyBytes_FromFormat@Base @SVER@
  PyBytes_FromFormatV@Base @SVER@
  PyBytes_FromObject@Base @SVER@
@@ -1325,7 +1325,7 @@
  _PyBytesWriter_Prepare@Base @SVER@
  _PyBytesWriter_Resize@Base @SVER@
  _PyBytesWriter_WriteBytes@Base @SVER@
- _PyBytes_DecodeEscape@Base @SVER@
+ _PyBytes_DecodeEscape2@Base @SVER@
  _PyBytes_Find@Base @SVER@
  _PyBytes_FromData@Base @SVER@
  _PyBytes_FromXIData@Base @SVER@
