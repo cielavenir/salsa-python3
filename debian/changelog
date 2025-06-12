@@ -1,6 +1,7 @@
 python3.13 (3.13.5-1) UNRELEASED; urgency=medium
 
   * Python 3.13.5.
+  * Refresh patches.
 
  -- Stefano Rivera <stefanor@debian.org>  Thu, 12 Jun 2025 08:52:12 +0200
 
