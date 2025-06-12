@@ -1,4 +1,4 @@
-python3.13 (3.13.5-1) UNRELEASED; urgency=medium
+python3.13 (3.13.5-1) unstable; urgency=medium
 
   * Python 3.13.5.
   * Refresh patches.
@@ -6,7 +6,7 @@ python3.13 (3.13.5-1) UNRELEASED; urgency=medium
   * Replace m68k-alignment-fix.diff with gchead-alignment.diff, the patch that
     landed upstream.
 
- -- Stefano Rivera <stefanor@debian.org>  Thu, 12 Jun 2025 08:52:12 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Thu, 12 Jun 2025 09:03:44 +0200
 
 python3.13 (3.13.4-1) unstable; urgency=medium
 
