@@ -1,11 +1,11 @@
-python3.14 (3.14.0~b3-1) UNRELEASED; urgency=medium
+python3.14 (3.14.0~b3-1) experimental; urgency=medium
 
   * Python 3.14.0 beta 3.
   * Refresh patches.
   * Extend gchead-alignment.diff to cover PyObject too. (Closes: #1105110)
   * Update symbols.
 
- -- Stefano Rivera <stefanor@debian.org>  Wed, 18 Jun 2025 11:58:34 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Wed, 18 Jun 2025 16:03:32 +0200
 
 python3.14 (3.14.0~b2-1) experimental; urgency=medium
 
