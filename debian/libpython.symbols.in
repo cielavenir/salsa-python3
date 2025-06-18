@@ -1059,6 +1059,7 @@
  PyUnicodeWriter_Discard@Base @SVER@
  PyUnicodeWriter_Finish@Base @SVER@
  PyUnicodeWriter_Format@Base @SVER@
+ PyUnicodeWriter_WriteASCII@Base @SVER@
  PyUnicodeWriter_WriteChar@Base @SVER@
  PyUnicodeWriter_WriteRepr@Base @SVER@
  PyUnicodeWriter_WriteStr@Base @SVER@
@@ -1724,20 +1725,26 @@
  _PyXIData_ReleaseAndRawFree@Base @SVER@
  _PyXIData_SetNotShareableError@Base @SVER@
  _PyXIData_UnregisterClass@Base @SVER@
- _PyXI_ApplyCapturedException@Base @SVER@
- _PyXI_ApplyError@Base @SVER@
- _PyXI_ClearExcInfo@Base @SVER@
+ _PyXI_ClearResult@Base @SVER@
  _PyXI_EndInterpreter@Base @SVER@
  _PyXI_Enter@Base @SVER@
  _PyXI_ExcInfoAsObject@Base @SVER@
  _PyXI_Exit@Base @SVER@
  _PyXI_FormatExcInfo@Base @SVER@
+ _PyXI_FreeExcInfo@Base @SVER@
+ _PyXI_FreeFailure@Base @SVER@
  _PyXI_FreeSession@Base @SVER@
+ _PyXI_GetFailureCode@Base @SVER@
  _PyXI_GetMainNamespace@Base @SVER@
- _PyXI_HasCapturedException@Base @SVER@
- _PyXI_InitExcInfo@Base @SVER@
+ _PyXI_GetPreserved@Base @SVER@
+ _PyXI_InitFailure@Base @SVER@
+ _PyXI_InitFailureUTF8@Base @SVER@
+ _PyXI_NewExcInfo@Base @SVER@
+ _PyXI_NewFailure@Base @SVER@
  _PyXI_NewInterpreter@Base @SVER@
  _PyXI_NewSession@Base @SVER@
+ _PyXI_Preserve@Base @SVER@
+ _PyXI_UnwrapNotShareableError@Base @SVER@
  _Py_BreakPoint@Base @SVER@
  _Py_BuildValue_SizeT@Base @SVER@
  _Py_CheckFunctionResult@Base @SVER@
