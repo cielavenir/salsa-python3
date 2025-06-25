@@ -232,7 +232,7 @@ ifeq ($(with_lto),yes)
     with_fat_lto := $(shell dpkg --compare-versions $$($(CC) --version \
 			| sed -n '/^$(CC)/s,.* ,,p') ge 4.9 && echo yes)
     ifeq ($(with_fat_lto),yes)
-      LTO_CFLAGS += -ffat-lto-objects
+      LTO_CFLAGS += -ffat-lto-objects -frandom-seed=$(DEB_VERSION)
     endif
     OPT_CFLAGS += $(LTO_CFLAGS)
     OPT_PIE_CFLAGS += $(LTO_CFLAGS)
@@ -241,7 +241,7 @@ ifeq ($(with_lto),yes)
 endif
 
 sysconfig_substflags = \
-	$(if $(with_lto),$(foreach i,-flto=auto -flto -fuse-linker-plugin -ffat-lto-objects,-e 's/$(i)//g')) \
+	$(if $(with_lto),$(foreach i,-flto=auto -flto -fuse-linker-plugin -ffat-lto-objects -frandom-seed=$(DEB_VERSION),-e 's/$(i)//g')) \
 	-e '/^OPT/s,-O3,-O2,' \
 	-e 's/-O3/-O2/g' \
 	-e 's/-fprofile-use *-fprofile-correction//g' \
