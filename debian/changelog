@@ -1,5 +1,6 @@
-python3.14 (3.14.0~b3-2) UNRELEASED; urgency=medium
+python3.14 (3.14.0~b4-1) UNRELEASED; urgency=medium
 
+  * Python 3.14.0 beta 4.
   * Enable deterministic LTO output (Closes: #1105119)
 
  -- Stefano Rivera <stefanor@debian.org>  Wed, 25 Jun 2025 20:57:23 +0200
