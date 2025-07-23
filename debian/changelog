@@ -1,3 +1,10 @@
+python3.13 (3.13.5-3) UNRELEASED; urgency=medium
+
+  * CVE-2025-6069: Fix quadratic complexity in processing special input in
+    HTMLParser.
+
+ -- Stefano Rivera <stefanor@debian.org>  Wed, 23 Jul 2025 10:28:30 +0200
+
 python3.13 (3.13.5-2) unstable; urgency=medium
 
   * Patch: Revert disabling of logger while handling log record.
