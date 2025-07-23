@@ -142,8 +142,10 @@
  PyCoro_New@Base @SVER@
  PyCoro_Type@Base @SVER@
  PyCriticalSection2_Begin@Base @SVER@
+ PyCriticalSection2_BeginMutex@Base @SVER@
  PyCriticalSection2_End@Base @SVER@
  PyCriticalSection_Begin@Base @SVER@
+ PyCriticalSection_BeginMutex@Base @SVER@
  PyCriticalSection_End@Base @SVER@
  PyDescr_IsData@Base @SVER@
  PyDescr_NewClassMethod@Base @SVER@
@@ -674,6 +676,7 @@
  PyModule_Type@Base @SVER@
  PyMonitoring_EnterScope@Base @SVER@
  PyMonitoring_ExitScope@Base @SVER@
+ PyMutex_IsLocked@Base @SVER@
  PyMutex_Lock@Base @SVER@
  PyMutex_Unlock@Base @SVER@
  PyNumber_Absolute@Base @SVER@

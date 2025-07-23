@@ -2,6 +2,7 @@ python3.14 (3.14.0~rc1-1) UNRELEASED; urgency=medium
 
   * Python 3.14.0 release candidate 1.
   * Refresh patches.
+  * Add symbols.
 
  -- Stefano Rivera <stefanor@debian.org>  Wed, 23 Jul 2025 10:13:50 +0200
 
