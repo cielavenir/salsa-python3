@@ -1,6 +1,7 @@
 python3.13 (3.13.6-1) UNRELEASED; urgency=medium
 
   * Python 3.13.6.
+  * Refresh patches.
   * CVE-2025-6069: Fix quadratic complexity in processing special input in
     HTMLParser.
 
