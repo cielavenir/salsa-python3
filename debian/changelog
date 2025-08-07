@@ -3,6 +3,7 @@ python3.13 (3.13.6-1) UNRELEASED; urgency=medium
   * Python 3.13.6.
     - Fixes CVE-2025-6069: Quadratic complexity in processing special input in
       HTMLParser.
+    - Fixes CVE-2025-8194: Potential DoS in tarfile extraction.
   * Refresh patches.
   * Drop patch revert-logger-disable.diff, superseded upstream.
 
