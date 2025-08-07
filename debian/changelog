@@ -1,4 +1,4 @@
-python3.13 (3.13.6-1) UNRELEASED; urgency=medium
+python3.13 (3.13.6-1) unstable; urgency=medium
 
   * Python 3.13.6.
     - Fixes CVE-2025-6069: Quadratic complexity in processing special input in
@@ -7,7 +7,7 @@ python3.13 (3.13.6-1) UNRELEASED; urgency=medium
   * Refresh patches.
   * Drop patch revert-logger-disable.diff, superseded upstream.
 
- -- Stefano Rivera <stefanor@debian.org>  Wed, 23 Jul 2025 10:28:30 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Thu, 07 Aug 2025 12:53:54 +0200
 
 python3.13 (3.13.5-2) unstable; urgency=medium
 
