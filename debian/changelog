@@ -1,9 +1,9 @@
-python3.13 (3.13.7-1) UNRELEASED; urgency=medium
+python3.13 (3.13.7-1) unstable; urgency=medium
 
   * Python 3.13.7.
   * Patch: Use a list for epub_exclude_files in Sphinx config.
 
- -- Stefano Rivera <stefanor@debian.org>  Wed, 20 Aug 2025 18:20:34 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Thu, 21 Aug 2025 00:17:40 +0200
 
 python3.13 (3.13.6-1) unstable; urgency=medium
 
