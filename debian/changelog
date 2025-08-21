@@ -1,3 +1,9 @@
+python3.14 (3.14.0~rc2-1) UNRELEASED; urgency=medium
+
+  * Python 3.14.0 release candidate 2.
+
+ -- Stefano Rivera <stefanor@debian.org>  Thu, 21 Aug 2025 10:53:35 +0200
+
 python3.14 (3.14.0~rc1-1) experimental; urgency=medium
 
   * Python 3.14.0 release candidate 1.
