@@ -1,6 +1,7 @@
 python3.14 (3.14.0-1) UNRELEASED; urgency=medium
 
   * Python 3.14.0 final.
+  * Refresh patches.
 
  -- Stefano Rivera <stefanor@debian.org>  Tue, 07 Oct 2025 16:32:19 +0200
 
