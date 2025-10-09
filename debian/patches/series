@@ -29,3 +29,4 @@ Add-Debian-specific-documentation-path-to-IDLE-menu.diff
 sphinx-no-fail-on-warning.diff
 min-difflib-import.diff
 min-traceback.diff
+python3.14-hppa.patch
