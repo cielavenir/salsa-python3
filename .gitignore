@@ -16,6 +16,7 @@ locales
 .mailmap
 .pre-commit-config.yaml
 .readthedocs.yml
+.ruff.toml
 Android
 CODE_OF_CONDUCT.md
 Demo
