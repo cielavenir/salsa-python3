@@ -1,4 +1,4 @@
-python3.14 (3.14.0-2) UNRELEASED; urgency=medium
+python3.14 (3.14.0-2) unstable; urgency=medium
 
   * Preliminary patch for stack grows up (Dave Anglin). Closes: #1105111.
   * Build using GCC 14 on m68k. See PR target/122211.
