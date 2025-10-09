@@ -16,7 +16,9 @@ locales
 .mailmap
 .pre-commit-config.yaml
 .readthedocs.yml
+.ruff.toml
 Android
+Apple
 CODE_OF_CONDUCT.md
 Demo
 Doc
@@ -145,5 +147,3 @@ debian/sitecustomize.py
 debian/python3.14-venv.overrides
 debian/python3.14-venv.*
 debian/python3.14-venv
-
-
