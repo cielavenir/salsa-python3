@@ -30,3 +30,4 @@ sphinx-no-fail-on-warning.diff
 min-difflib-import.diff
 min-traceback.diff
 python3.14-hppa.patch
+docutils-0.22
