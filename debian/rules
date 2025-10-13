@@ -384,6 +384,10 @@ common_configure_args = \
 #common_configure_args += \
 #		--without-builtin-hashlib-hashes
 
+ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64))
+  common_configure_args += --enable-experimental-jit=yes-off
+endif
+
 ifneq ($(DEB_HOST_GNU_TYPE),$(DEB_BUILD_GNU_TYPE))
   common_configure_args += --host=$(DEB_HOST_GNU_TYPE) --build=$(DEB_BUILD_GNU_TYPE)
   common_configure_args += --with-build-python
