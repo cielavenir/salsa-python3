@@ -1,3 +1,7 @@
+Description: GH-139914: On HPPA, the stack grows up
+Bug-Debian: https://bugs.debian.org/1105111
+Bug-Upstream: https://github.com/python/cpython/issues/139914
+Forwarded: https://github.com/python/cpython/pull/140028
 --- a/Include/internal/pycore_ceval.h
 +++ b/Include/internal/pycore_ceval.h
 @@ -199,7 +199,11 @@ extern void _PyEval_DeactivateOpCache(vo
