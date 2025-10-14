@@ -31,3 +31,4 @@ min-difflib-import.diff
 min-traceback.diff
 python3.14-hppa.patch
 docutils-0.22
+m68k-gcc-15.patch
