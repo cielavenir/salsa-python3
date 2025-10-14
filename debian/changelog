@@ -3,6 +3,7 @@ python3.13 (3.13.9-1) UNRELEASED; urgency=medium
   * Python 3.13.9.
   * Refresh patches.
   * Patch: Support docutils 0.22.
+  * Patch: m68k: Avoid SIGILL when built with GCC 15.
 
  -- Stefano Rivera <stefanor@debian.org>  Tue, 14 Oct 2025 22:20:06 +0200
 
