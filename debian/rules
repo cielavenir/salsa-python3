@@ -158,11 +158,6 @@ ifneq (,$(filter $(distrelease),bionic))
   CXX=$(DEB_HOST_GNU_TYPE)-g++-8
   bd_gcc = g++-8,
 endif
-ifneq (,$(filter $(DEB_HOST_ARCH), m68k))
-  CC=$(DEB_HOST_GNU_TYPE)-gcc-14
-  CXX=$(DEB_HOST_GNU_TYPE)-g++-14
-endif
-bd_gcc = g++-14 [m68k],
 
 AR=$(DEB_HOST_GNU_TYPE)-ar
 RANLIB=$(DEB_HOST_GNU_TYPE)-ranlib
