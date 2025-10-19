@@ -1,6 +1,6 @@
 python3.14 (3.14.0-3) UNRELEASED; urgency=medium
 
-  * Support docutils 0.22.
+  * Support docutils 0.22. (Closes: #1118327)
   * Enable the experimental JIT on amd64 and arm64. It's disabled at runtime
     by default, to enable it set the environment variable PYTHON_JIT=1.
   * Patch: m68k: Avoid SIGILL when built with GCC 15.
