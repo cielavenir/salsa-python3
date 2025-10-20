@@ -1,4 +1,4 @@
-python3.14 (3.14.0-3) UNRELEASED; urgency=medium
+python3.14 (3.14.0-3) unstable; urgency=medium
 
   * Support docutils 0.22. (Closes: #1118327)
   * Enable the experimental JIT on amd64 and arm64. It's disabled at runtime
@@ -8,7 +8,7 @@ python3.14 (3.14.0-3) UNRELEASED; urgency=medium
   * Patch: CVE-2025-8291: Check consistency of the zip64 end of central
     directory record.
 
- -- Stefano Rivera <stefanor@debian.org>  Mon, 13 Oct 2025 11:50:15 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Mon, 20 Oct 2025 10:37:05 +0200
 
 python3.14 (3.14.0-2) unstable; urgency=medium
 
