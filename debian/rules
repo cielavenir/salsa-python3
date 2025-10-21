@@ -161,6 +161,7 @@ endif
 
 AR=$(DEB_HOST_GNU_TYPE)-ar
 RANLIB=$(DEB_HOST_GNU_TYPE)-ranlib
+LLVM_VERSION=$(firstword $(subst ., ,$(shell llvm-config --version)))
 
 # configure and dtrace consume these
 export CC CXX
@@ -400,7 +401,7 @@ stamps/stamp-configure-shared: stamps/stamp-patch
 	rm -rf $(buildd_shared)
 	mkdir -p $(buildd_shared)
 	cd $(buildd_shared) && \
-	  AR="$(AR)" RANLIB="$(RANLIB)" \
+	  AR="$(AR)" RANLIB="$(RANLIB)" LLVM_VERSION="$(LLVM_VERSION)" \
 	  CFLAGS_NODIST="$(DPKG_CPPFLAGS) $(OPT_CFLAGS)" \
 	  LDFLAGS_NODIST="$(DPKG_LDFLAGS) $(LTO_CFLAGS)" \
 	    $(config_site) \
@@ -443,7 +444,7 @@ stamps/stamp-configure-static: stamps/stamp-patch
 	rm -rf $(buildd_static)
 	mkdir -p $(buildd_static)
 	cd $(buildd_static) && \
-	  AR="$(AR)" RANLIB="$(RANLIB)" \
+	  AR="$(AR)" RANLIB="$(RANLIB)" LLVM_VERSION="$(LLVM_VERSION)" \
 	  CFLAGS_NODIST="$(DPKG_PIE_CPPFLAGS) $(OPT_PIE_CFLAGS)" \
 	  LDFLAGS_NODIST="$(DPKG_PIE_LDFLAGS) $(LTO_CFLAGS)" \
 	    $(config_site) \
@@ -457,7 +458,7 @@ stamps/stamp-configure-nopie: stamps/stamp-patch
 	rm -rf $(buildd_nopie)
 	mkdir -p $(buildd_nopie)
 	cd $(buildd_nopie) && \
-	  AR="$(AR)" RANLIB="$(RANLIB)" \
+	  AR="$(AR)" RANLIB="$(RANLIB)" LLVM_VERSION="$(LLVM_VERSION)" \
 	  CFLAGS_NODIST="$(DPKG_CPPFLAGS) $(OPT_CFLAGS)" \
 	  LDFLAGS_NODIST="$(DPKG_LDFLAGS) $(LTO_CFLAGS)" \
 	    $(config_site) \
@@ -486,7 +487,7 @@ stamps/stamp-configure-debug: stamps/stamp-patch
 	rm -rf $(buildd_debug)
 	mkdir -p $(buildd_debug)
 	cd $(buildd_debug) && \
-	  AR="$(AR)" RANLIB="$(RANLIB)" \
+	  AR="$(AR)" RANLIB="$(RANLIB)" LLVM_VERSION="$(LLVM_VERSION)" \
 	  CFLAGS_NODIST="$(DPKG_CPPFLAGS) $(DEBUG_CFLAGS)" \
 	  LDFLAGS_NODIST="$(DPKG_LDFLAGS)" \
 	    $(config_site) \
@@ -512,7 +513,7 @@ stamps/stamp-configure-shared-debug: stamps/stamp-patch
 	rm -rf $(buildd_shdebug)
 	mkdir -p $(buildd_shdebug)
 	cd $(buildd_shdebug) && \
-	  AR="$(AR)" RANLIB="$(RANLIB)" \
+	  AR="$(AR)" RANLIB="$(RANLIB)" LLVM_VERSION="$(LLVM_VERSION)" \
 	  CFLAGS_NODIST="$(DPKG_CPPFLAGS) $(DEBUG_CFLAGS)" \
 	  LDFLAGS_NODIST="$(DPKG_LDFLAGS)" \
 	    $(config_site) \
