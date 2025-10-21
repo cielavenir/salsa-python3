@@ -1,3 +1,7 @@
+Description: Debian: Degrade argparse gracefully without difflib
+ python3.X-minimal doesn't include difflib, so don't offer suggestions.
+
+Forwarded: not-needed
 --- a/Lib/argparse.py
 +++ b/Lib/argparse.py
 @@ -2693,8 +2693,12 @@
