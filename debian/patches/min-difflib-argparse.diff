@@ -4,7 +4,7 @@ Description: Debian: Degrade argparse gracefully without difflib
 Forwarded: not-needed
 --- a/Lib/argparse.py
 +++ b/Lib/argparse.py
-@@ -2693,8 +2693,12 @@
+@@ -2679,8 +2679,12 @@
  
              if self.suggest_on_error and isinstance(value, str):
                  if all(isinstance(choice, str) for choice in action.choices):

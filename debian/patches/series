@@ -14,12 +14,14 @@ disable-sem-check.diff
 multiarch.diff
 ensurepip-disabled.diff
 destshared-location.diff
-min-shutil-tempfile.diff
+min-codeop-traceback.diff
+min-difflib-argparse.diff
 min-gettext-argparse.diff
-min-shutil-argparse.diff
-min-ntpath-pathlib.diff
 min-multiprocessing-compileall.diff
+min-ntpath-pathlib.diff
 min-pyrepl.diff
+min-shutil-argparse.diff
+min-shutil-tempfile.diff
 makefile-bootstrap.diff
 test-freeze-strip-libdir.diff
 stable-abi-multiarch.diff
@@ -27,8 +29,6 @@ gchead-alignment.diff
 man-page-fixes.diff
 Add-Debian-specific-documentation-path-to-IDLE-menu.diff
 sphinx-no-fail-on-warning.diff
-min-difflib-argparse.diff
-min-codeop-traceback.diff
 python3.14-hppa.patch
 docutils-0.22
 m68k-gcc-15.patch
