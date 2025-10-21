@@ -1,6 +1,7 @@
 python3.14 (3.14.0-4) UNRELEASED; urgency=medium
 
   * Update min-tempfile patch for 3.14 (LP: #2127898).
+  * Remove an unnecessary hunk from min-ntpath-import.diff.
 
  -- Stefano Rivera <stefanor@debian.org>  Tue, 21 Oct 2025 11:32:26 +0200
 

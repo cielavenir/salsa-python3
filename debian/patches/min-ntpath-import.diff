@@ -3,7 +3,7 @@ Description: ntpath is not in python-minimal, replace module-level imports with
 Forwarded: not-needed
 --- a/Lib/pathlib/__init__.py
 +++ b/Lib/pathlib/__init__.py
-@@ -6,7 +6,6 @@ operating systems.
+@@ -6,7 +6,6 @@
  """
  
  import io
@@ -11,15 +11,7 @@ Forwarded: not-needed
  import operator
  import os
  import posixpath
-@@ -133,6 +132,7 @@ class PurePath:
-         return object.__new__(cls)
- 
-     def __init__(self, *args):
-+        import ntpath
-         paths = []
-         for arg in args:
-             if isinstance(arg, PurePath):
-@@ -521,6 +521,7 @@ class PurePath:
+@@ -521,6 +520,7 @@
      def is_reserved(self):
          """Return True if the path contains one of the special names reserved
          by the system, if any."""
@@ -27,7 +19,7 @@ Forwarded: not-needed
          import warnings
          msg = ("pathlib.PurePath.is_reserved() is deprecated and scheduled "
                 "for removal in Python 3.15. Use os.path.isreserved() to "
-@@ -619,6 +620,7 @@ class PureWindowsPath(PurePath):
+@@ -619,6 +619,7 @@
      On a Windows system, instantiating a PurePath should return this object.
      However, you can also instantiate it directly on any system.
      """
