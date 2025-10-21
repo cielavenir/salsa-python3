@@ -1,4 +1,4 @@
-python3.14 (3.14.0-4) UNRELEASED; urgency=medium
+python3.14 (3.14.0-4) unstable; urgency=medium
 
   * Update min-tempfile patch for 3.14 (LP: #2127898).
   * Remove an unnecessary hunk from min-ntpath-import.diff.
@@ -8,7 +8,7 @@ python3.14 (3.14.0-4) UNRELEASED; urgency=medium
   * Use Debian's default LLVM version.
     - Patch: Allow specifying the LLVM version.
 
- -- Stefano Rivera <stefanor@debian.org>  Tue, 21 Oct 2025 11:32:26 +0200
+ -- Stefano Rivera <stefanor@debian.org>  Tue, 21 Oct 2025 13:23:27 +0200
 
 python3.14 (3.14.0-3) unstable; urgency=medium
 
