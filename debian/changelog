@@ -6,6 +6,7 @@ python3.14 (3.14.0-4) UNRELEASED; urgency=medium
   * Patch: Shim gettext imports in getopt and optparse. (LP: #2127899)
   * Patch: Shim shutil import in zipfile. (LP: #2127900)
   * Use Debian's default LLVM version.
+    - Patch: Allow specifying the LLVM version.
 
  -- Stefano Rivera <stefanor@debian.org>  Tue, 21 Oct 2025 11:32:26 +0200
 

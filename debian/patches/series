@@ -36,3 +36,4 @@ python3.14-hppa.patch
 docutils-0.22
 m68k-gcc-15.patch
 CVE-2025-8291.patch
+llvm-version.diff
