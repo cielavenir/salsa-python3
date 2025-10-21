@@ -4,6 +4,7 @@ python3.14 (3.14.0-4) UNRELEASED; urgency=medium
   * Remove an unnecessary hunk from min-ntpath-import.diff.
   * Reorganize -minimal patches consistently by missing module name.
   * Patch: Shim gettext imports in getopt and optparse. (LP: #2127899)
+  * Patch: Shim shutil import in zipfile. (LP: #2127900)
 
  -- Stefano Rivera <stefanor@debian.org>  Tue, 21 Oct 2025 11:32:26 +0200
 

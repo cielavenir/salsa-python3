@@ -24,6 +24,7 @@ min-ntpath-pathlib.diff
 min-pyrepl.diff
 min-shutil-argparse.diff
 min-shutil-tempfile.diff
+min-shutil-zipfile.diff
 makefile-bootstrap.diff
 test-freeze-strip-libdir.diff
 stable-abi-multiarch.diff
