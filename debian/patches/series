@@ -17,6 +17,8 @@ destshared-location.diff
 min-codeop-traceback.diff
 min-difflib-argparse.diff
 min-gettext-argparse.diff
+min-gettext-getopt.diff
+min-gettext-optparse.diff
 min-multiprocessing-compileall.diff
 min-ntpath-pathlib.diff
 min-pyrepl.diff
