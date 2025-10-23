@@ -25,6 +25,8 @@ Build-Depends: debhelper (>= 11), @bd_dpkgdev@
   tzdata <!nocheck>,
   systemtap-sdt-dev [!hurd-amd64 !hurd-i386],
   valgrind-if-available,
+  clang [amd64 arm64],
+  llvm [amd64 arm64],
 Build-Depends-Indep: python3-sphinx (>= 8.2),
   python3-sphinx-notfound-page,
   python3-sphinxext-opengraph,
