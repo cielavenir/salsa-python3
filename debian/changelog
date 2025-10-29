@@ -3,6 +3,9 @@ python3.14 (3.14.0-5) UNRELEASED; urgency=medium
   [ Jochen Sprickerhof ]
   * Add clang and llvm to control.in, missed earlier. (Closes: #1118589)
 
+  [ Stefano Rivera ]
+  * Update hppa patch to the current upstream PR.
+
  -- Stefano Rivera <stefanor@debian.org>  Thu, 23 Oct 2025 10:48:31 +0200
 
 python3.14 (3.14.0-4) unstable; urgency=medium

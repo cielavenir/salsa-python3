@@ -201,7 +201,7 @@ Co-authored-by: Savannah Ostrowski <savannah@python.org>
              force=args.force,
 --- a/configure
 +++ b/configure
-@@ -10866,7 +10866,7 @@
+@@ -10879,7 +10879,7 @@
  
  else case e in #(
    e) as_fn_append CFLAGS_NODIST " $jit_flags"
@@ -212,7 +212,7 @@ Co-authored-by: Savannah Ostrowski <savannah@python.org>
  then :
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2779,7 +2779,7 @@
+@@ -2787,7 +2787,7 @@
            [],
            [AS_VAR_APPEND([CFLAGS_NODIST], [" $jit_flags"])
             AS_VAR_SET([REGEN_JIT_COMMAND],

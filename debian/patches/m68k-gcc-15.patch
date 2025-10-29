@@ -29,7 +29,7 @@ Author: John Paul Adrian Glaubitz <glaubitz@debian.org>, Michael Karcher <debian
  #endif
 --- a/configure.ac
 +++ b/configure.ac
-@@ -6074,8 +6074,8 @@
+@@ -6082,8 +6082,8 @@
  AC_CACHE_CHECK([whether we can use gcc inline assembler to get and set mc68881 fpcr], [ac_cv_gcc_asm_for_mc68881], [
  AC_LINK_IFELSE(   [AC_LANG_PROGRAM([[]], [[
    unsigned int fpcr;

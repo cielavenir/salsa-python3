@@ -4,118 +4,226 @@ Bug-Upstream: https://github.com/python/cpython/issues/139914
 Forwarded: https://github.com/python/cpython/pull/140028
 --- a/Include/internal/pycore_ceval.h
 +++ b/Include/internal/pycore_ceval.h
-@@ -199,7 +199,11 @@ extern void _PyEval_DeactivateOpCache(vo
+@@ -199,7 +199,11 @@
  static inline int _Py_MakeRecCheck(PyThreadState *tstate)  {
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      _PyThreadStateImpl *_tstate = (_PyThreadStateImpl *)tstate;
-+#ifdef __hppa__
-+    return here_addr > _tstate->c_stack_soft_limit;
-+#else
++#if _Py_STACK_GROWS_DOWN
      return here_addr < _tstate->c_stack_soft_limit;
++#else
++    return here_addr > _tstate->c_stack_soft_limit;
 +#endif
  }
  
  // Export for '_json' shared extension, used via _Py_EnterRecursiveCall()
-@@ -231,7 +235,11 @@ static inline int _Py_ReachedRecursionLi
+@@ -231,7 +235,11 @@
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      _PyThreadStateImpl *_tstate = (_PyThreadStateImpl *)tstate;
      assert(_tstate->c_stack_hard_limit != 0);
-+#ifdef __hppa__
-+    return here_addr >= _tstate->c_stack_soft_limit;
-+#else
++#if _Py_STACK_GROWS_DOWN
      return here_addr <= _tstate->c_stack_soft_limit;
++#else
++    return here_addr >= _tstate->c_stack_soft_limit;
 +#endif
  }
  
  static inline void _Py_LeaveRecursiveCall(void)  {
+--- a/Include/internal/pycore_pystate.h
++++ b/Include/internal/pycore_pystate.h
+@@ -326,7 +326,11 @@
+     _PyThreadStateImpl *_tstate = (_PyThreadStateImpl *)tstate;
+     assert(_tstate->c_stack_hard_limit != 0);
+     intptr_t here_addr = _Py_get_machine_stack_pointer();
++#if _Py_STACK_GROWS_DOWN
+     return Py_ARITHMETIC_RIGHT_SHIFT(intptr_t, here_addr - (intptr_t)_tstate->c_stack_soft_limit, _PyOS_STACK_MARGIN_SHIFT);
++#else
++    return Py_ARITHMETIC_RIGHT_SHIFT(intptr_t, (intptr_t)_tstate->c_stack_soft_limit - here_addr, _PyOS_STACK_MARGIN_SHIFT);
++#endif
+ }
+ 
+ #ifdef __cplusplus
+--- a/Include/pyport.h
++++ b/Include/pyport.h
+@@ -700,4 +700,10 @@
+ #endif
+ 
+ 
++// Assume the stack grows down unless specified otherwise
++#ifndef _Py_STACK_GROWS_DOWN
++#  define _Py_STACK_GROWS_DOWN 1
++#endif
++
++
+ #endif /* Py_PYPORT_H */
+--- /dev/null
++++ b/Misc/NEWS.d/next/Core_and_Builtins/2025-10-13-13-54-19.gh-issue-139914.M-y_3E.rst
+@@ -0,0 +1 @@
++Restore support for HP PA-RISC, which has an upwards-growing stack.
+--- a/Modules/_testcapimodule.c
++++ b/Modules/_testcapimodule.c
+@@ -3337,6 +3337,10 @@
+     PyModule_AddObject(m, "INT64_MAX", PyLong_FromInt64(INT64_MAX));
+     PyModule_AddObject(m, "UINT64_MAX", PyLong_FromUInt64(UINT64_MAX));
+ 
++    if (PyModule_AddIntMacro(m, _Py_STACK_GROWS_DOWN)) {
++        return NULL;
++    }
++
+     if (PyModule_AddIntMacro(m, Py_single_input)) {
+         return NULL;
+     }
 --- a/Python/ceval.c
 +++ b/Python/ceval.c
-@@ -333,13 +333,21 @@ _Py_ReachedRecursionLimitWithMargin(PyTh
+@@ -333,13 +333,21 @@
  {
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      _PyThreadStateImpl *_tstate = (_PyThreadStateImpl *)tstate;
-+#ifdef __hppa__
-+    if (here_addr <= _tstate->c_stack_soft_limit - margin_count * _PyOS_STACK_MARGIN_BYTES) {
-+#else
++#if _Py_STACK_GROWS_DOWN
      if (here_addr > _tstate->c_stack_soft_limit + margin_count * _PyOS_STACK_MARGIN_BYTES) {
++#else
++    if (here_addr <= _tstate->c_stack_soft_limit - margin_count * _PyOS_STACK_MARGIN_BYTES) {
 +#endif
          return 0;
      }
      if (_tstate->c_stack_hard_limit == 0) {
          _Py_InitializeRecursionLimits(tstate);
      }
-+#ifdef __hppa__
-+    return here_addr > _tstate->c_stack_soft_limit - margin_count * _PyOS_STACK_MARGIN_BYTES;
-+#else
++#if _Py_STACK_GROWS_DOWN
      return here_addr <= _tstate->c_stack_soft_limit + margin_count * _PyOS_STACK_MARGIN_BYTES;
++#else
++    return here_addr > _tstate->c_stack_soft_limit - margin_count * _PyOS_STACK_MARGIN_BYTES;
 +#endif
  }
  
  void
-@@ -347,7 +355,11 @@ _Py_EnterRecursiveCallUnchecked(PyThread
+@@ -347,7 +355,11 @@
  {
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      _PyThreadStateImpl *_tstate = (_PyThreadStateImpl *)tstate;
-+#ifdef __hppa__
-+    if (here_addr > _tstate->c_stack_hard_limit) {
-+#else
++#if _Py_STACK_GROWS_DOWN
      if (here_addr < _tstate->c_stack_hard_limit) {
++#else
++    if (here_addr > _tstate->c_stack_hard_limit) {
 +#endif
          Py_FatalError("Unchecked stack overflow.");
      }
  }
-@@ -455,6 +467,18 @@ _Py_InitializeRecursionLimits(PyThreadSt
+@@ -455,16 +467,29 @@
      }
      if (err == 0) {
          uintptr_t base = ((uintptr_t)stack_addr) + guard_size;
-+#ifdef __hppa__
-+        _tstate->c_stack_top = base;
-+#ifdef _Py_THREAD_SANITIZER
-+        // Thread sanitizer crashes if we use a bit more than half the stack.
-+        _tstate->c_stack_soft_limit = base + (stack_size / 2);
-+#else
-+        _tstate->c_stack_soft_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES * 2;
-+#endif
-+        _tstate->c_stack_hard_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES;
-+        assert(here_addr > base);
-+        assert(here_addr < _tstate->c_stack_soft_limit);
-+#else
++#if _Py_STACK_GROWS_DOWN
          _tstate->c_stack_top = base + stack_size;
- #ifdef _Py_THREAD_SANITIZER
+-#ifdef _Py_THREAD_SANITIZER
++#  ifdef _Py_THREAD_SANITIZER
          // Thread sanitizer crashes if we use a bit more than half the stack.
-@@ -465,6 +489,7 @@ _Py_InitializeRecursionLimits(PyThreadSt
+         _tstate->c_stack_soft_limit = base + (stack_size / 2);
+-#else
++#  else
+         _tstate->c_stack_soft_limit = base + _PyOS_STACK_MARGIN_BYTES * 2;
+-#endif
++#  endif
          _tstate->c_stack_hard_limit = base + _PyOS_STACK_MARGIN_BYTES;
          assert(_tstate->c_stack_soft_limit < here_addr);
          assert(here_addr < _tstate->c_stack_top);
++#else
++        _tstate->c_stack_top = base;
++#  ifdef _Py_THREAD_SANITIZER
++        // Thread sanitizer crashes if we use a bit more than half the stack.
++        _tstate->c_stack_soft_limit = base + (stack_size / 2);
++#  else
++        _tstate->c_stack_soft_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES * 2;
++#  endif
++        _tstate->c_stack_hard_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES;
++        assert(here_addr > base);
++        assert(here_addr < _tstate->c_stack_soft_limit);
 +#endif
          return;
      }
  #  endif
-@@ -483,9 +508,15 @@ _Py_CheckRecursiveCall(PyThreadState *ts
+@@ -483,9 +508,15 @@
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      assert(_tstate->c_stack_soft_limit != 0);
      assert(_tstate->c_stack_hard_limit != 0);
-+#ifdef __hppa__
-+    if (here_addr > _tstate->c_stack_hard_limit) {
-+        /* Overflowing while handling an overflow. Give up. */
-+        int kbytes_used = (int)(here_addr - _tstate->c_stack_top)/1024;
-+#else
++#if _Py_STACK_GROWS_DOWN
      if (here_addr < _tstate->c_stack_hard_limit) {
          /* Overflowing while handling an overflow. Give up. */
          int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024;
++#else
++    if (here_addr > _tstate->c_stack_hard_limit) {
++        /* Overflowing while handling an overflow. Give up. */
++        int kbytes_used = (int)(here_addr - _tstate->c_stack_top)/1024;
 +#endif
          char buffer[80];
          snprintf(buffer, 80, "Unrecoverable stack overflow (used %d kB)%s", kbytes_used, where);
          Py_FatalError(buffer);
-@@ -494,7 +525,11 @@ _Py_CheckRecursiveCall(PyThreadState *ts
+@@ -494,7 +525,11 @@
          return 0;
      }
      else {
-+#ifdef __hppa__
-+        int kbytes_used = (int)(here_addr - _tstate->c_stack_top)/1024;
-+#else
++#if _Py_STACK_GROWS_DOWN
          int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024;
++#else
++        int kbytes_used = (int)(here_addr - _tstate->c_stack_top)/1024;
 +#endif
          tstate->recursion_headroom++;
          _PyErr_Format(tstate, PyExc_RecursionError,
                      "Stack overflow (used %d kB)%s",
+--- a/configure
++++ b/configure
+@@ -965,6 +965,7 @@
+ LIBRARY
+ BUILDEXEEXT
+ NO_AS_NEEDED
++_Py_STACK_GROWS_DOWN
+ MULTIARCH_CPPFLAGS
+ PLATFORM_TRIPLET
+ MULTIARCH
+@@ -7211,6 +7212,18 @@
+ fi
+ 
+ 
++# Guess C stack direction
++case $host in #(
++  hppa*) :
++    _Py_STACK_GROWS_DOWN=0 ;; #(
++  *) :
++    _Py_STACK_GROWS_DOWN=1 ;;
++esac
++
++printf "%s\n" "#define _Py_STACK_GROWS_DOWN $_Py_STACK_GROWS_DOWN" >>confdefs.h
++
++
++
+ { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for PEP 11 support tier" >&5
+ printf %s "checking for PEP 11 support tier... " >&6; }
+ case $host/$ac_cv_cc_name in #(
+--- a/configure.ac
++++ b/configure.ac
+@@ -1202,6 +1202,14 @@
+ fi
+ AC_SUBST([MULTIARCH_CPPFLAGS])
+ 
++# Guess C stack direction
++AS_CASE([$host],
++  [hppa*], [_Py_STACK_GROWS_DOWN=0],
++  [_Py_STACK_GROWS_DOWN=1])
++AC_DEFINE_UNQUOTED([_Py_STACK_GROWS_DOWN], [$_Py_STACK_GROWS_DOWN],
++  [Define to 1 if the machine stack grows down (default); 0 if it grows up.])
++AC_SUBST([_Py_STACK_GROWS_DOWN])
++
+ dnl Support tiers according to https://peps.python.org/pep-0011/
+ dnl
+ dnl NOTE: Windows support tiers are defined in PC/pyconfig.h.
+--- a/pyconfig.h.in
++++ b/pyconfig.h.in
+@@ -1749,6 +1749,9 @@
+ /* The version of SunOS/Solaris as reported by `uname -r' without the dot. */
+ #undef Py_SUNOS_VERSION
+ 
++/* Define to 1 if the machine stack grows down (default); 0 if it grows up. */
++#undef _Py_STACK_GROWS_DOWN
++
+ /* Define if you want to use tail-calling interpreters in CPython. */
+ #undef Py_TAIL_CALL_INTERP
+ 
