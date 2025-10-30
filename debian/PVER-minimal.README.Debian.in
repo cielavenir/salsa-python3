@@ -136,6 +136,7 @@ are:
   re			package
   reprlib		module
   runpy			module
+  shutil		module
   select		extension
   selectors		module
   signal		module

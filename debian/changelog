@@ -5,6 +5,7 @@ python3.14 (3.14.0-5) UNRELEASED; urgency=medium
 
   [ Stefano Rivera ]
   * Update hppa patch to the current upstream PR.
+  * Add shutil to python3.14-minimal.
 
  -- Stefano Rivera <stefanor@debian.org>  Thu, 23 Oct 2025 10:48:31 +0200
 
