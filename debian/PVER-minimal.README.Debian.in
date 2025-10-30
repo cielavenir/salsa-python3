@@ -181,7 +181,7 @@ importing module:
   ------------  ------------------------------------
   io		_dummy_thread
   os		nt ntpath os2 os2emxpath mac macpath
-		riscos riscospath riscosenviron
+  		riscos riscospath riscosenviron
   optparse	gettext
   pickle	doctest
   subprocess	threading_dummy
