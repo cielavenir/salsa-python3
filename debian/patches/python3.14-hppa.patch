@@ -108,40 +108,42 @@ Forwarded: https://github.com/python/cpython/pull/140028
          Py_FatalError("Unchecked stack overflow.");
      }
  }
-@@ -455,16 +467,29 @@
+@@ -455,16 +467,28 @@
      }
      if (err == 0) {
          uintptr_t base = ((uintptr_t)stack_addr) + guard_size;
-+#if _Py_STACK_GROWS_DOWN
-         _tstate->c_stack_top = base + stack_size;
+-        _tstate->c_stack_top = base + stack_size;
 -#ifdef _Py_THREAD_SANITIZER
-+#  ifdef _Py_THREAD_SANITIZER
++        uintptr_t top = base + stack_size;
++#    ifdef _Py_THREAD_SANITIZER
          // Thread sanitizer crashes if we use a bit more than half the stack.
-         _tstate->c_stack_soft_limit = base + (stack_size / 2);
+-        _tstate->c_stack_soft_limit = base + (stack_size / 2);
 -#else
-+#  else
-         _tstate->c_stack_soft_limit = base + _PyOS_STACK_MARGIN_BYTES * 2;
+-        _tstate->c_stack_soft_limit = base + _PyOS_STACK_MARGIN_BYTES * 2;
 -#endif
-+#  endif
++#      if _Py_STACK_GROWS_DOWN
++        base += stacksize/2;
++#      else
++        top -= stacksize/2;
++#      endif
++#    endif
++#    if _Py_STACK_GROWS_DOWN
++        _tstate->c_stack_top = top;
          _tstate->c_stack_hard_limit = base + _PyOS_STACK_MARGIN_BYTES;
++        _tstate->c_stack_soft_limit = base + _PyOS_STACK_MARGIN_BYTES * 2;
          assert(_tstate->c_stack_soft_limit < here_addr);
          assert(here_addr < _tstate->c_stack_top);
-+#else
++#    else
 +        _tstate->c_stack_top = base;
-+#  ifdef _Py_THREAD_SANITIZER
-+        // Thread sanitizer crashes if we use a bit more than half the stack.
-+        _tstate->c_stack_soft_limit = base + (stack_size / 2);
-+#  else
-+        _tstate->c_stack_soft_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES * 2;
-+#  endif
-+        _tstate->c_stack_hard_limit = base + stack_size - _PyOS_STACK_MARGIN_BYTES;
++        _tstate->c_stack_hard_limit = top - _PyOS_STACK_MARGIN_BYTES;
++        _tstate->c_stack_soft_limit = top - _PyOS_STACK_MARGIN_BYTES * 2;
 +        assert(here_addr > base);
 +        assert(here_addr < _tstate->c_stack_soft_limit);
-+#endif
++#    endif
          return;
      }
  #  endif
-@@ -483,9 +508,15 @@
+@@ -483,9 +507,15 @@
      uintptr_t here_addr = _Py_get_machine_stack_pointer();
      assert(_tstate->c_stack_soft_limit != 0);
      assert(_tstate->c_stack_hard_limit != 0);
@@ -157,7 +159,7 @@ Forwarded: https://github.com/python/cpython/pull/140028
          char buffer[80];
          snprintf(buffer, 80, "Unrecoverable stack overflow (used %d kB)%s", kbytes_used, where);
          Py_FatalError(buffer);
-@@ -494,7 +525,11 @@
+@@ -494,7 +524,11 @@
          return 0;
      }
      else {
