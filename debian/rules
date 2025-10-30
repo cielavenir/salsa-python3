@@ -72,14 +72,14 @@ ifeq (,$(filter $(distrelease),stretch buster bullseye trusty xenial bionic foca
   dpkg_pieflags = DEB_BUILD_MAINT_OPTIONS="hardening=-pie $(DPKG_OPTIMIZE)" dpkg-buildflags
 endif
 
-# FIXME: remove sid when uploading to unstable, after bookworm is released
-#ifneq (,$(filter $(distrelase), jessie stretch buster bullseye bookworm sid precise trusty xenial bionic focal groovy hirsute))
+#ifneq (,$(filter $(distrelase), jessie stretch buster bullseye bookworm precise trusty xenial bionic focal groovy hirsute))
   with_dbmmodule = yes
-  bd_dbm = libdb-dev
+  bd_dbm = libdb-dev,
   dbmliborder = bdb:gdbm
 #else
-#  bd_dbm = libgdbm-compat-dev
-#  dbmliborder = gdbm:bdb
+  with_dbmmodule = no
+  bd_dbm =
+  dbmliborder = gdbm:ndbm
 #endif
 
 ifneq (,$(filter valgrind, $(shell dpkg-query --show -f '$${Depends}\n' valgrind-if-available)))

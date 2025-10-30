@@ -8,6 +8,7 @@ python3.14 (3.14.0-5) UNRELEASED; urgency=medium
   * Add another hppa patch for SNaN behaviour changes, to help pass more
     tests.
   * Add shutil to python3.14-minimal.
+  * Drop Berkely DB module. (Closes: #1119229)
 
  -- Stefano Rivera <stefanor@debian.org>  Thu, 23 Oct 2025 10:48:31 +0200
 
