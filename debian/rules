@@ -370,7 +370,7 @@ common_configure_args = \
 		--with-computed-gotos \
 		--without-ensurepip \
 		--with-system-expat \
-		$(if $(filter hurd, $(DEB_HOST_ARCH_OS)),,--with-dtrace) \
+		$(if $(or $(filter hurd,$(DEB_HOST_ARCH_OS)),$(filter hppa,$(DEB_HOST_ARCH))),,--with-dtrace) \
 		--with-ssl-default-suites=openssl \
 		--with-system-libmpdec=no \
 		--with-wheel-pkg-dir=/usr/share/python-wheels/ \
