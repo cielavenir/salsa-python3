@@ -6,7 +6,7 @@ python3.14 (3.14.0-5) UNRELEASED; urgency=medium
   [ Stefano Rivera ]
   * Update hppa patch to the current upstream PR.
   * Add another hppa patch for SNaN behaviour changes, to help pass more
-    tests.
+    tests. And one to skip a hanging tests in test_ctypes.
   * Add shutil to python3.14-minimal.
   * Drop Berkely DB module. (Closes: #1119229)
 
