@@ -122,9 +122,9 @@ Forwarded: https://github.com/python/cpython/pull/140028
 -        _tstate->c_stack_soft_limit = base + _PyOS_STACK_MARGIN_BYTES * 2;
 -#endif
 +#      if _Py_STACK_GROWS_DOWN
-+        base += stacksize/2;
++        base += stack_size / 2;
 +#      else
-+        top -= stacksize/2;
++        top -= stack_size / 2;
 +#      endif
 +#    endif
 +#    if _Py_STACK_GROWS_DOWN
