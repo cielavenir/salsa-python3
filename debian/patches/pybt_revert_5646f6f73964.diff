@@ -1,0 +1,83 @@
+diff --git a/Lib/test/test_capi/test_misc.py b/Lib/test/test_capi/test_misc.py
+index c3012155e00..f0b872627f6 100644
+--- a/Lib/test/test_capi/test_misc.py
++++ b/Lib/test/test_capi/test_misc.py
+@@ -3186,22 +3186,5 @@ def run(self):
+                          py_thread_ids)
+ 
+ 
+-class TestCEval(unittest.TestCase):
+-   def test_ceval_decref(self):
+-        code = textwrap.dedent("""
+-            import _testcapi
+-            _testcapi.toggle_reftrace_printer(True)
+-            l1 = []
+-            l2 = []
+-            del l1
+-            del l2
+-            _testcapi.toggle_reftrace_printer(False)
+-        """)
+-        _, out, _ = assert_python_ok("-c", code)
+-        lines = out.decode("utf-8").splitlines()
+-        self.assertEqual(lines.count("CREATE list"), 2)
+-        self.assertEqual(lines.count("DESTROY list"), 2)
+-
+-
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/Modules/_testcapimodule.c b/Modules/_testcapimodule.c
+index 72df72e9889..0f21fb9eb80 100644
+--- a/Modules/_testcapimodule.c
++++ b/Modules/_testcapimodule.c
+@@ -3449,31 +3449,6 @@ tracemalloc_track_race(PyObject *self, PyObject *args)
+ #undef NTHREAD
+ }
+ 
+-static int
+-_reftrace_printer(PyObject *obj, PyRefTracerEvent event, void *counter_data)
+-{
+-    if (event == PyRefTracer_CREATE) {
+-        printf("CREATE %s\n", Py_TYPE(obj)->tp_name);
+-    }
+-    else {  // PyRefTracer_DESTROY
+-        printf("DESTROY %s\n", Py_TYPE(obj)->tp_name);
+-    }
+-    return 0;
+-}
+-
+-// A simple reftrace printer for very simple tests
+-static PyObject *
+-toggle_reftrace_printer(PyObject *ob, PyObject *arg)
+-{
+-    if (arg == Py_True) {
+-        PyRefTracer_SetTracer(_reftrace_printer, NULL);
+-    }
+-    else {
+-        PyRefTracer_SetTracer(NULL, NULL);
+-    }
+-    Py_RETURN_NONE;
+-}
+-
+ static PyMethodDef TestMethods[] = {
+     {"set_errno",               set_errno,                       METH_VARARGS},
+     {"test_config",             test_config,                     METH_NOARGS},
+@@ -3617,7 +3592,6 @@ static PyMethodDef TestMethods[] = {
+     {"test_critical_sections", test_critical_sections, METH_NOARGS},
+     {"test_atexit", test_atexit, METH_NOARGS},
+     {"tracemalloc_track_race", tracemalloc_track_race, METH_NOARGS},
+-    {"toggle_reftrace_printer", toggle_reftrace_printer, METH_O},
+     {"finalize_thread_hang", finalize_thread_hang, METH_O, NULL},
+     {NULL, NULL} /* sentinel */
+ };
+diff --git a/Python/ceval.c b/Python/ceval.c
+index 511e39f0c2e..ff37f9f7ad4 100644
+--- a/Python/ceval.c
++++ b/Python/ceval.c
+@@ -70,7 +70,6 @@
+         } \
+         _Py_DECREF_STAT_INC(); \
+         if (--op->ob_refcnt == 0) { \
+-            _PyReftracerTrack(op, PyRefTracer_DESTROY); \
+             destructor dealloc = Py_TYPE(op)->tp_dealloc; \
+             (*dealloc)(op); \
+         } \
