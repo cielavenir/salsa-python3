@@ -32,3 +32,4 @@ m68k-gcc-15.patch
 doc-epub-exclude.diff
 downgrade_opengraph.diff
 revertdeco.diff
+pybt_revert_5646f6f73964.diff
