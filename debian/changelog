@@ -1,3 +1,9 @@
+python3.13 (3.13.9-1~bpo13+1) trixie-backports; urgency=medium
+
+  * Rebuild for trixie-backports
+
+ -- Ciel Avenir <cielartisan@gmail.com>  Sun, 30 Nov 2025 00:00:00 +0900
+
 python3.13 (3.13.9-1) unstable; urgency=medium
 
   * Python 3.13.9.
